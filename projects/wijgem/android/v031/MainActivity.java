@@ -1,0 +1,96 @@
+package org.wijsamen.wijgem;
+import android.app.*;
+import android.os.*;
+import android.graphics.*;
+import android.hardware.camera2.*;
+import android.media.*;
+import android.view.*;
+import android.widget.*;
+import java.io.*;
+import java.util.*;
+public class MainActivity extends Activity {
+ TextureView view; TextView status; SeekBar focus,iso,exposure; CheckBox torch;
+ CameraDevice camera; CameraCaptureSession session; ImageReader reader; Surface preview;
+ Handler h=new Handler(Looper.getMainLooper()); boolean active=false;
+ int[] times={1000000,4000000,16000000,33000000,66000000,125000000,250000000};
+ boolean autofocus=true; boolean scanning=false; int step=0; double best=-1; int bestFocus=0; Float actualFocus; Long actualTime; Integer actualIso; int generation=0;
+ void say(String s){status.setText(s);}
+ @Override public void onCreate(Bundle b){super.onCreate(b);
+ LinearLayout l=new LinearLayout(this);l.setOrientation(1);
+ status=new TextView(this);l.addView(status);say("WijGem 0.3.1");
+ view=new TextureView(this);l.addView(view,new LinearLayout.LayoutParams(-1,0,1));
+ focus=bar(l,"Focus 0–10 diopter",100,90);
+ iso=bar(l,"ISO 26–3368",3342,174);
+ exposure=bar(l,"Belichting 1–250 ms",6,3);
+ torch=new CheckBox(this);torch.setText("LED");l.addView(torch);torch.setOnCheckedChangeListener((v,c)->{scanning=false;generation++;refresh();});
+ Button shot=new Button(this);shot.setText("Maak meetfoto");l.addView(shot);shot.setOnClickListener(v->capture());
+ Button auto=new Button(this);auto.setText("Zoek scherpte");l.addView(auto);auto.setOnClickListener(v->startScan());
+ CheckBox af=new CheckBox(this);af.setText("Samsung autofocus");af.setChecked(true);l.addView(af);af.setOnCheckedChangeListener((v,c)->{autofocus=c;scanning=false;generation++;refresh();});
+ setContentView(l);
+ view.setSurfaceTextureListener(new TextureView.SurfaceTextureListener(){
+ public void onSurfaceTextureAvailable(SurfaceTexture t,int w,int z){open();}
+ public void onSurfaceTextureSizeChanged(SurfaceTexture t,int w,int z){}
+ public boolean onSurfaceTextureDestroyed(SurfaceTexture t){close();return true;}
+ public void onSurfaceTextureUpdated(SurfaceTexture t){}
+ });
+ }
+ SeekBar bar(LinearLayout l,String name,int max,int value){
+ TextView label=new TextView(this);label.setText(name);l.addView(label);
+ SeekBar s=new SeekBar(this);s.setMax(max);s.setProgress(value);l.addView(s);
+ s.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+ public void onProgressChanged(SeekBar b,int p,boolean u){if(u){scanning=false;generation++;refresh();}}
+ public void onStartTrackingTouch(SeekBar b){}
+ public void onStopTrackingTouch(SeekBar b){}
+ });return s;}
+ @Override protected void onResume(){super.onResume();active=true;if(view.isAvailable())open();}
+ @Override protected void onPause(){active=false;close();super.onPause();}
+ void close(){scanning=false;generation++;if(session!=null){session.close();session=null;}if(camera!=null){camera.close();camera=null;}if(reader!=null){reader.close();reader=null;}if(preview!=null){preview.release();preview=null;}}
+ boolean opening=false;
+ void open(){if(!active||camera!=null||opening)return;
+ if(checkSelfPermission(android.Manifest.permission.CAMERA)!=0){requestPermissions(new String[]{android.Manifest.permission.CAMERA},1);return;}
+ try{opening=true;CameraManager m=(CameraManager)getSystemService(CAMERA_SERVICE);
+ m.openCamera("0",new CameraDevice.StateCallback(){
+ public void onOpened(CameraDevice c){opening=false;if(!active){c.close();return;}camera=c;setup();}
+ public void onDisconnected(CameraDevice c){opening=false;c.close();close();}
+ public void onError(CameraDevice c,int e){opening=false;c.close();close();say("Camera error "+e);}
+ },h);}catch(Exception e){opening=false;say(e.toString());}}
+ @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(g.length>0&&g[0]==0)open();else say("Camera permission required");}
+ void setup(){try{
+ SurfaceTexture t=view.getSurfaceTexture();t.setDefaultBufferSize(1280,720);preview=new Surface(t);
+ CameraManager m=(CameraManager)getSystemService(CAMERA_SERVICE);
+ android.util.Size[] sizes=m.getCameraCharacteristics("0").get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP).getOutputSizes(ImageFormat.JPEG);
+ android.util.Size size=Collections.max(Arrays.asList(sizes),(a,b)->Long.compare((long)a.getWidth()*a.getHeight(),(long)b.getWidth()*b.getHeight()));
+ reader=ImageReader.newInstance(size.getWidth(),size.getHeight(),ImageFormat.JPEG,2);
+ reader.setOnImageAvailableListener(r->{try(Image im=r.acquireNextImage()){if(im==null)return;java.nio.ByteBuffer buf=im.getPlanes()[0].getBuffer();byte[] data=new byte[buf.remaining()];buf.get(data);File f=new File(getFilesDir(),"gem-"+System.currentTimeMillis()+".jpg");try(FileOutputStream out=new FileOutputStream(f)){out.write(data);}say("Saved "+f.getName());}catch(Exception e){say(e.toString());}},h);
+ camera.createCaptureSession(Arrays.asList(preview,reader.getSurface()),new CameraCaptureSession.StateCallback(){
+ public void onConfigured(CameraCaptureSession s){if(!active){s.close();return;}session=s;refresh();}
+ public void onConfigureFailed(CameraCaptureSession s){say("Session configuration failed");}
+ },h);
+ }catch(Exception e){say(e.toString());}}
+ void settings(CaptureRequest.Builder b){
+ b.set(CaptureRequest.CONTROL_MODE,CaptureRequest.CONTROL_MODE_AUTO);
+ b.set(CaptureRequest.CONTROL_AE_MODE,CaptureRequest.CONTROL_AE_MODE_OFF);
+ b.set(CaptureRequest.CONTROL_AF_MODE,autofocus?CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE:CaptureRequest.CONTROL_AF_MODE_OFF);
+ if(!autofocus)b.set(CaptureRequest.LENS_FOCUS_DISTANCE,focus.getProgress()/10f);
+ b.set(CaptureRequest.SENSOR_SENSITIVITY,26+iso.getProgress());
+ b.set(CaptureRequest.SENSOR_EXPOSURE_TIME,(long)times[exposure.getProgress()]);
+ b.set(CaptureRequest.FLASH_MODE,torch.isChecked()?CaptureRequest.FLASH_MODE_TORCH:CaptureRequest.FLASH_MODE_OFF);
+ }
+ void refresh(){if(session==null)return;try{CaptureRequest.Builder b=camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);b.addTarget(preview);settings(b);session.setRepeatingRequest(b.build(),new CameraCaptureSession.CaptureCallback(){public void onCaptureCompleted(CameraCaptureSession ss,CaptureRequest req,TotalCaptureResult r){actualFocus=r.get(CaptureResult.LENS_FOCUS_DISTANCE);actualTime=r.get(CaptureResult.SENSOR_EXPOSURE_TIME);actualIso=r.get(CaptureResult.SENSOR_SENSITIVITY);if(!scanning) say("Vraag "+focus.getProgress()/10f+" D | Lens "+actualFocus+" D | ISO "+actualIso+" | ns "+actualTime+" | AF "+r.get(CaptureResult.CONTROL_AF_STATE)+" | Lensstaat "+r.get(CaptureResult.LENS_STATE)+(android.os.Build.VERSION.SDK_INT>=29?" | Fysiek "+r.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID):""));}},h);say("Focus "+focus.getProgress()/10f+" D | ISO "+(26+iso.getProgress())+" | "+times[exposure.getProgress()]/1000000f+" ms");}catch(Exception e){say(e.toString());}}
+ void capture(){if(session==null||scanning)return;try{CaptureRequest.Builder b=camera.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE);b.addTarget(reader.getSurface());settings(b);session.capture(b.build(),null,h);}catch(Exception e){say(e.toString());}}
+ void startScan(){if(session==null||scanning)return;if(autofocus){say("Schakel Samsung autofocus eerst uit");return;}scanning=true;step=0;best=-1;bestFocus=focus.getProgress();scan(++generation);}
+ void scan(int token){if(!scanning||token!=generation||session==null)return;
+ if(step>20){scanning=false;focus.setProgress(bestFocus);refresh();return;}
+ focus.setProgress(step*5);refresh();say("Focusmeting "+step+"/20");
+ h.postDelayed(()->{if(!scanning||token!=generation)return;
+ Bitmap b=view.getBitmap(320,240);if(b==null){scanning=false;return;}
+ double score=0;int n=0;
+ for(int y=62;y<178;y+=2)for(int x=82;x<238;x+=2){
+ int p=b.getPixel(x,y),q=b.getPixel(x+2,y),r=b.getPixel(x,y+2);
+ int a=Color.red(p)+Color.green(p)+Color.blue(p),c=Color.red(q)+Color.green(q)+Color.blue(q),d=Color.red(r)+Color.green(r)+Color.blue(r);
+ if(a>30&&a<735&&c<735&&d<735){score+=(a-c)*(a-c)+(a-d)*(a-d);n++;}}
+ b.recycle();score=n>100?score/n:-1;
+ if(score>best){best=score;bestFocus=step*5;}
+ step++;scan(token);
+ },900);}
+}
