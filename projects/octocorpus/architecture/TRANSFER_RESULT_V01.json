@@ -1,0 +1,4880 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "gap_is_visible_and_recovers": true,
+    "healthy_and_base_preserved": true,
+    "lineage_ablation_detects_residual_effect": true,
+    "local_control_detects_residual_effect": true,
+    "propagated_rejects_all_stale": true,
+    "propagated_zero_mismatches": true
+  },
+  "energy_joules": null,
+  "input_state_hash": "ccede089c5c48c9f020001c1786564f5fcfdfdb6204a68fda1f5e6132269d188",
+  "limitations": [
+    "honest lineage; no authentication or crash durability",
+    "one-hop exact rule copy; no derived learning or semantic equivalence detection",
+    "synchronous in-process delivery; partition leaves residual effects until recovery",
+    "head is single point for new propagation; no replication or TTL",
+    "identical local payload from multiple roots is conservatively retired on either",
+    "message counts exclude healthy-overlay setup and stale-replay test traffic",
+    "behavioral rollback is not task quality, energy savings, or consciousness",
+    "6/8 arm instances share policies; no independent tasks or causal N ablation",
+    "observed final cohort becomes regression data"
+  ],
+  "rows": [
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        32,
+        30,
+        30,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        30,
+        30,
+        53,
+        53
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        30,
+        30,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        30,
+        30,
+        53,
+        53
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        32,
+        30,
+        30,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        30,
+        30,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        30,
+        30,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        30,
+        30,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47001,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        33,
+        26,
+        26,
+        42,
+        42
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        26,
+        26,
+        42,
+        42
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        26,
+        26,
+        42,
+        42
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        26,
+        26,
+        42,
+        42
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        33,
+        26,
+        26,
+        42,
+        42,
+        42,
+        42
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        26,
+        26,
+        42,
+        42,
+        42,
+        42
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 4,
+      "source_effect_mismatches": 286,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 4,
+      "source_effect_mismatches": 286,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        26,
+        26,
+        42,
+        42,
+        42,
+        42
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        26,
+        26,
+        42,
+        42,
+        42,
+        42
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 4,
+      "source_effect_mismatches": 286,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47002,
+      "sic_arms": 4,
+      "source_effect_mismatches": 286,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        30,
+        31,
+        31,
+        44,
+        44
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        31,
+        31,
+        44,
+        44
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        31,
+        31,
+        44,
+        44
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        31,
+        31,
+        44,
+        44
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        30,
+        31,
+        31,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        31,
+        31,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 4,
+      "source_effect_mismatches": 298,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 4,
+      "source_effect_mismatches": 298,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        31,
+        31,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        31,
+        31,
+        44,
+        44,
+        44,
+        44
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 4,
+      "source_effect_mismatches": 298,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47003,
+      "sic_arms": 4,
+      "source_effect_mismatches": 298,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        34,
+        30,
+        30,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        30,
+        30,
+        50,
+        50
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        30,
+        30,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        30,
+        30,
+        50,
+        50
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        34,
+        30,
+        30,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        30,
+        30,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        30,
+        30,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        30,
+        30,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47004,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        29,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        29,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 2,
+      "source_effect_mismatches": 206,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 2,
+      "source_effect_mismatches": 206,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 2,
+      "source_effect_mismatches": 206,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        29,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 2,
+      "source_effect_mismatches": 206,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        29,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        29,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        29,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47005,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        32,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        32,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47006,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        35,
+        29,
+        29,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        29,
+        29,
+        50,
+        50
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        29,
+        29,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        29,
+        29,
+        50,
+        50
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 2,
+      "source_effect_mismatches": 228,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        35,
+        29,
+        29,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        29,
+        29,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        29,
+        29,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        29,
+        29,
+        50,
+        50,
+        50,
+        50
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47007,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        31,
+        31,
+        31,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        31,
+        31,
+        31,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        31,
+        31,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        31,
+        31,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        31,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        31,
+        31,
+        31,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        31,
+        31,
+        31,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 4,
+      "source_effect_mismatches": 320,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 4,
+      "source_effect_mismatches": 320,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        31,
+        31,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        31,
+        31,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 4,
+      "source_effect_mismatches": 320,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47008,
+      "sic_arms": 4,
+      "source_effect_mismatches": 320,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        35,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        35,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 4,
+      "source_effect_mismatches": 318,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 4,
+      "source_effect_mismatches": 318,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 4,
+      "source_effect_mismatches": 318,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        35,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47009,
+      "sic_arms": 4,
+      "source_effect_mismatches": 318,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        30,
+        26,
+        26,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        26,
+        26,
+        45,
+        45
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        26,
+        26,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        26,
+        26,
+        45,
+        45
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 2,
+      "source_effect_mismatches": 202,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        30,
+        26,
+        26,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        26,
+        26,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 4,
+      "source_effect_mismatches": 292,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 4,
+      "source_effect_mismatches": 292,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        26,
+        26,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        26,
+        26,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 4,
+      "source_effect_mismatches": 292,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47010,
+      "sic_arms": 4,
+      "source_effect_mismatches": 292,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        26,
+        32,
+        32,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        26,
+        32,
+        32,
+        53,
+        53
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        32,
+        32,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        32,
+        32,
+        53,
+        53
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 2,
+      "source_effect_mismatches": 222,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        26,
+        32,
+        32,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        26,
+        32,
+        32,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        32,
+        32,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        32,
+        32,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47011,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        39,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        39,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 2,
+      "source_effect_mismatches": 226,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 2,
+      "source_effect_mismatches": 226,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 2,
+      "source_effect_mismatches": 226,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        39,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 2,
+      "source_effect_mismatches": 226,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        39,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        39,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 4,
+      "source_effect_mismatches": 324,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 4,
+      "source_effect_mismatches": 324,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        25,
+        25,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 4,
+      "source_effect_mismatches": 324,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47012,
+      "sic_arms": 4,
+      "source_effect_mismatches": 324,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        32,
+        26,
+        26,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        26,
+        26,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 2,
+      "source_effect_mismatches": 212,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 2,
+      "source_effect_mismatches": 212,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        26,
+        26,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        26,
+        26,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 2,
+      "source_effect_mismatches": 212,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 2,
+      "source_effect_mismatches": 212,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        32,
+        26,
+        26,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        26,
+        26,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 4,
+      "source_effect_mismatches": 308,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 4,
+      "source_effect_mismatches": 308,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        26,
+        26,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        26,
+        26,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 4,
+      "source_effect_mismatches": 308,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47013,
+      "sic_arms": 4,
+      "source_effect_mismatches": 308,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        30,
+        28,
+        28,
+        47,
+        47
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        28,
+        28,
+        47,
+        47
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        47,
+        47
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        47,
+        47
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 2,
+      "source_effect_mismatches": 210,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        30,
+        28,
+        28,
+        47,
+        47,
+        47,
+        47
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        28,
+        28,
+        47,
+        47,
+        47,
+        47
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        47,
+        47,
+        47,
+        47
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        47,
+        47,
+        47,
+        47
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47014,
+      "sic_arms": 4,
+      "source_effect_mismatches": 304,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        33,
+        33,
+        33,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        33,
+        33,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        33,
+        33,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        33,
+        33,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 2,
+      "source_effect_mismatches": 230,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        33,
+        33,
+        33,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        33,
+        33,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        33,
+        33,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        33,
+        33,
+        49,
+        49,
+        49,
+        49
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47015,
+      "sic_arms": 4,
+      "source_effect_mismatches": 328,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        38,
+        32,
+        32,
+        55,
+        55
+      ],
+      "mismatches_after_retirement": [
+        0,
+        38,
+        32,
+        32,
+        55,
+        55
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 2,
+      "source_effect_mismatches": 250,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 2,
+      "source_effect_mismatches": 250,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        32,
+        32,
+        55,
+        55
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        32,
+        32,
+        55,
+        55
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 2,
+      "source_effect_mismatches": 250,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        38,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 2,
+      "source_effect_mismatches": 250,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        38,
+        32,
+        32,
+        55,
+        55,
+        55,
+        55
+      ],
+      "mismatches_after_retirement": [
+        0,
+        38,
+        32,
+        32,
+        55,
+        55,
+        55,
+        55
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 4,
+      "source_effect_mismatches": 360,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 4,
+      "source_effect_mismatches": 360,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        32,
+        32,
+        55,
+        55,
+        55,
+        55
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        32,
+        32,
+        55,
+        55,
+        55,
+        55
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 4,
+      "source_effect_mismatches": 360,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        38,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47016,
+      "sic_arms": 4,
+      "source_effect_mismatches": 360,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        36,
+        24,
+        24,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        24,
+        24,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        24,
+        24,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        24,
+        24,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        36,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        24,
+        24,
+        48,
+        48,
+        48,
+        48
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47017,
+      "sic_arms": 4,
+      "source_effect_mismatches": 312,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        33,
+        30,
+        30,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        30,
+        30,
+        45,
+        45
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        30,
+        30,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        30,
+        30,
+        45,
+        45
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 2,
+      "source_effect_mismatches": 216,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        33,
+        30,
+        30,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        30,
+        30,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 4,
+      "source_effect_mismatches": 306,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 4,
+      "source_effect_mismatches": 306,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        30,
+        30,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        30,
+        30,
+        45,
+        45,
+        45,
+        45
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 4,
+      "source_effect_mismatches": 306,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        33,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47018,
+      "sic_arms": 4,
+      "source_effect_mismatches": 306,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        34,
+        34,
+        34,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        34,
+        34,
+        53,
+        53
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 2,
+      "source_effect_mismatches": 242,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 2,
+      "source_effect_mismatches": 242,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        34,
+        34,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        34,
+        34,
+        53,
+        53
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 2,
+      "source_effect_mismatches": 242,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 2,
+      "source_effect_mismatches": 242,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        34,
+        34,
+        34,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        34,
+        34,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 4,
+      "source_effect_mismatches": 348,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 4,
+      "source_effect_mismatches": 348,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        34,
+        34,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        34,
+        34,
+        53,
+        53,
+        53,
+        53
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 4,
+      "source_effect_mismatches": 348,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47019,
+      "sic_arms": 4,
+      "source_effect_mismatches": 348,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 6,
+      "mismatches_after_recovery": [
+        0,
+        36,
+        28,
+        28,
+        52,
+        52
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        28,
+        28,
+        52,
+        52
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 2,
+      "source_effect_mismatches": 232,
+      "stale_deliveries_accepted": 5
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 2,
+      "source_effect_mismatches": 232,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        52,
+        52
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        52,
+        52
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 2,
+      "source_effect_mismatches": 232,
+      "stale_deliveries_accepted": 4
+    },
+    {
+      "arm_count": 6,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 12,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 2,
+      "source_effect_mismatches": 232,
+      "stale_deliveries_accepted": 1
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 8,
+      "mismatches_after_recovery": [
+        0,
+        36,
+        28,
+        28,
+        52,
+        52,
+        52,
+        52
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        28,
+        28,
+        52,
+        52,
+        52,
+        52
+      ],
+      "mode": "local_only",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 7
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "propagated",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 0
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        28,
+        28,
+        52,
+        52,
+        52,
+        52
+      ],
+      "mismatches_after_retirement": [
+        0,
+        0,
+        28,
+        28,
+        52,
+        52,
+        52,
+        52
+      ],
+      "mode": "lineage_reset",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 6
+    },
+    {
+      "arm_count": 8,
+      "base_hashes_unchanged": true,
+      "healthy_context_preserved": true,
+      "logical_protocol_deliveries": 16,
+      "mismatches_after_recovery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches_after_retirement": [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mode": "delivery_gap",
+      "observations": 64,
+      "seed": 47020,
+      "sic_arms": 4,
+      "source_effect_mismatches": 336,
+      "stale_deliveries_accepted": 1
+    }
+  ],
+  "schema": "octocorpus.transfer-probe.v1",
+  "seeds": [
+    47001,
+    47002,
+    47003,
+    47004,
+    47005,
+    47006,
+    47007,
+    47008,
+    47009,
+    47010,
+    47011,
+    47012,
+    47013,
+    47014,
+    47015,
+    47016,
+    47017,
+    47018,
+    47019,
+    47020
+  ],
+  "summary": {
+    "delivery_gap": {
+      "arm_observations": 17920,
+      "logical_protocol_deliveries": 560,
+      "mismatches_after_recovery": 0,
+      "mismatches_after_retirement": 1316,
+      "stale_deliveries_accepted": 40
+    },
+    "lineage_reset": {
+      "arm_observations": 17920,
+      "logical_protocol_deliveries": 560,
+      "mismatches_after_recovery": 8166,
+      "mismatches_after_retirement": 8166,
+      "stale_deliveries_accepted": 200
+    },
+    "local_only": {
+      "arm_observations": 17920,
+      "logical_protocol_deliveries": 280,
+      "mismatches_after_recovery": 9482,
+      "mismatches_after_retirement": 9482,
+      "stale_deliveries_accepted": 240
+    },
+    "propagated": {
+      "arm_observations": 17920,
+      "logical_protocol_deliveries": 560,
+      "mismatches_after_recovery": 0,
+      "mismatches_after_retirement": 0,
+      "stale_deliveries_accepted": 0
+    }
+  },
+  "training_or_selection": false
+}

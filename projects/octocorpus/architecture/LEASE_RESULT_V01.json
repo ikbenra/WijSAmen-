@@ -1,0 +1,2350 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "healthy_and_recovery": true,
+    "long_bounds_stale_duration": true,
+    "short_bounds_stale_duration": true,
+    "short_reduces_stale_vs_unlimited": true
+  },
+  "energy_joules": null,
+  "input_state_hash": "ccede089c5c48c9f020001c1786564f5fcfdfdb6204a68fda1f5e6132269d188",
+  "limits": [
+    "trusted synchronized logical clocks and honest writer identity",
+    "in-process schedule, no crash persistence or actual network",
+    "synthetic action reference, not independent task-quality benchmark",
+    "shared seeds and arm policies correlate observations",
+    "no tuning; observed cohorts become regression data",
+    "diversity is preset lease variation, not evolved life or N benefit"
+  ],
+  "rows": [
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 223,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 756,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 534,
+      "rejections": {
+        "expired": 27
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 29,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 395,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 432,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 504,
+      "rejections": {
+        "expired": 15,
+        "stale_epoch": 4
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 234,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 284,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 1106,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 742,
+      "rejections": {
+        "expired": 33
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 40,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 555,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 632,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 622,
+      "rejections": {
+        "expired": 13,
+        "stale_epoch": 6
+      },
+      "seed": 67001,
+      "stale_action_mismatches": 345,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 200,
+      "rejections": {
+        "stale_epoch": 7
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 826,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 695,
+      "rejections": {
+        "expired": 26
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 59,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 377,
+      "rejections": {
+        "stale_epoch": 7
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 472,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 582,
+      "rejections": {
+        "expired": 15,
+        "stale_epoch": 5
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 254,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 274,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 1148,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 937,
+      "rejections": {
+        "expired": 36
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 82,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 466,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 656,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 722,
+      "rejections": {
+        "expired": 18,
+        "stale_epoch": 6
+      },
+      "seed": 67002,
+      "stale_action_mismatches": 369,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 248,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 868,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 632,
+      "rejections": {
+        "expired": 24
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 70,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 400,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 496,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 548,
+      "rejections": {
+        "expired": 13,
+        "stale_epoch": 6
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 252,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 284,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 1260,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 928,
+      "rejections": {
+        "expired": 33
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 82,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 484,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 720,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 732,
+      "rejections": {
+        "expired": 17,
+        "stale_epoch": 6
+      },
+      "seed": 67003,
+      "stale_action_mismatches": 376,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 135,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 826,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 361,
+      "rejections": {
+        "expired": 17
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 93,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 227,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 472,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 269,
+      "rejections": {
+        "expired": 8,
+        "stale_epoch": 6
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 270,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 118,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 1176,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 562,
+      "rejections": {
+        "expired": 21
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 126,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 361,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 672,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 462,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 7
+      },
+      "seed": 67004,
+      "stale_action_mismatches": 403,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 180,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 770,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 428,
+      "rejections": {
+        "expired": 21
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 28,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 263,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 440,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 318,
+      "rejections": {
+        "expired": 12,
+        "stale_epoch": 3
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 234,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 233,
+      "rejections": {
+        "stale_epoch": 19
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 1148,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 590,
+      "rejections": {
+        "expired": 29
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 108,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 372,
+      "rejections": {
+        "stale_epoch": 19
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 656,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 467,
+      "rejections": {
+        "expired": 13,
+        "stale_epoch": 10
+      },
+      "seed": 67005,
+      "stale_action_mismatches": 382,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 202,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 770,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 565,
+      "rejections": {
+        "expired": 23
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 70,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 322,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 440,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 428,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 2
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 258,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 225,
+      "rejections": {
+        "stale_epoch": 16
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 1092,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 646,
+      "rejections": {
+        "expired": 33
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 72,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 329,
+      "rejections": {
+        "stale_epoch": 16
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 624,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 497,
+      "rejections": {
+        "expired": 15,
+        "stale_epoch": 9
+      },
+      "seed": 67006,
+      "stale_action_mismatches": 358,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 135,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 770,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 410,
+      "rejections": {
+        "expired": 24
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 15,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 215,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 440,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 330,
+      "rejections": {
+        "expired": 13,
+        "stale_epoch": 8
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 220,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 275,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 1120,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 780,
+      "rejections": {
+        "expired": 32
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 80,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 465,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 640,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 655,
+      "rejections": {
+        "expired": 18,
+        "stale_epoch": 7
+      },
+      "seed": 67007,
+      "stale_action_mismatches": 345,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 61,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 812,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 507,
+      "rejections": {
+        "expired": 19
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 81,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 208,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 464,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 357,
+      "rejections": {
+        "expired": 8,
+        "stale_epoch": 2
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 255,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 38,
+      "rejections": {
+        "stale_epoch": 11
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 1134,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 577,
+      "rejections": {
+        "expired": 32
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 78,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 188,
+      "rejections": {
+        "stale_epoch": 11
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 648,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 417,
+      "rejections": {
+        "expired": 16,
+        "stale_epoch": 4
+      },
+      "seed": 67008,
+      "stale_action_mismatches": 367,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 102,
+      "rejections": {
+        "stale_epoch": 9
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 616,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 299,
+      "rejections": {
+        "expired": 20
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 49,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 221,
+      "rejections": {
+        "stale_epoch": 9
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 352,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 281,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 3
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 172,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 177,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 896,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 516,
+      "rejections": {
+        "expired": 26
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 79,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 295,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 512,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 460,
+      "rejections": {
+        "expired": 13,
+        "stale_epoch": 5
+      },
+      "seed": 67009,
+      "stale_action_mismatches": 282,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 91,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 672,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 534,
+      "rejections": {
+        "expired": 27
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 39,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 273,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 384,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 457,
+      "rejections": {
+        "expired": 12,
+        "stale_epoch": 4
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 211,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 82,
+      "rejections": {
+        "stale_epoch": 15
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 1022,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 747,
+      "rejections": {
+        "expired": 37
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 48,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 355,
+      "rejections": {
+        "stale_epoch": 15
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 584,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 536,
+      "rejections": {
+        "expired": 17,
+        "stale_epoch": 6
+      },
+      "seed": 67010,
+      "stale_action_mismatches": 311,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 160,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 644,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 403,
+      "rejections": {
+        "expired": 21
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 46,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 287,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 368,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 342,
+      "rejections": {
+        "expired": 9,
+        "stale_epoch": 5
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 203,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 173,
+      "rejections": {
+        "stale_epoch": 7
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 952,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 651,
+      "rejections": {
+        "expired": 29
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 68,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 313,
+      "rejections": {
+        "stale_epoch": 7
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 544,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 489,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 4
+      },
+      "seed": 67011,
+      "stale_action_mismatches": 335,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 60,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 742,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 375,
+      "rejections": {
+        "expired": 21
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 60,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 143,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 424,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 292,
+      "rejections": {
+        "expired": 12,
+        "stale_epoch": 7
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 227,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 106,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 1064,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 610,
+      "rejections": {
+        "expired": 30
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 92,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 260,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 608,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 471,
+      "rejections": {
+        "expired": 16,
+        "stale_epoch": 4
+      },
+      "seed": 67012,
+      "stale_action_mismatches": 351,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 46,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 784,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 451,
+      "rejections": {
+        "expired": 22
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 56,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 181,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 448,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 304,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 5
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 216,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 138,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 1106,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 598,
+      "rejections": {
+        "expired": 30
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 56,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 269,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 632,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 421,
+      "rejections": {
+        "expired": 11,
+        "stale_epoch": 6
+      },
+      "seed": 67013,
+      "stale_action_mismatches": 331,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 139,
+      "rejections": {
+        "stale_epoch": 9
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 910,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 619,
+      "rejections": {
+        "expired": 19
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 92,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 377,
+      "rejections": {
+        "stale_epoch": 9
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 520,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 538,
+      "rejections": {
+        "expired": 8,
+        "stale_epoch": 5
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 299,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 256,
+      "rejections": {
+        "stale_epoch": 14
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 1288,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 770,
+      "rejections": {
+        "expired": 28
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 103,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 570,
+      "rejections": {
+        "stale_epoch": 14
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 736,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 617,
+      "rejections": {
+        "expired": 12,
+        "stale_epoch": 8
+      },
+      "seed": 67014,
+      "stale_action_mismatches": 427,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 135,
+      "rejections": {
+        "stale_epoch": 5
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 812,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 688,
+      "rejections": {
+        "expired": 26
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 32,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 320,
+      "rejections": {
+        "stale_epoch": 5
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 464,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 449,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 3
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 241,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 183,
+      "rejections": {
+        "stale_epoch": 16
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 1176,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 909,
+      "rejections": {
+        "expired": 33
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 93,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 476,
+      "rejections": {
+        "stale_epoch": 16
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 672,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 734,
+      "rejections": {
+        "expired": 15,
+        "stale_epoch": 11
+      },
+      "seed": 67015,
+      "stale_action_mismatches": 380,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 101,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 882,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 432,
+      "rejections": {
+        "expired": 21
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 18,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 290,
+      "rejections": {
+        "stale_epoch": 10
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 504,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 335,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 6
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 244,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 171,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 1232,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 667,
+      "rejections": {
+        "expired": 28
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 25,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 315,
+      "rejections": {
+        "stale_epoch": 6
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 704,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 520,
+      "rejections": {
+        "expired": 14,
+        "stale_epoch": 3
+      },
+      "seed": 67016,
+      "stale_action_mismatches": 369,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 98,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 896,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 537,
+      "rejections": {
+        "expired": 24
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 81,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 285,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 512,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 348,
+      "rejections": {
+        "expired": 9,
+        "stale_epoch": 8
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 287,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 176,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 1260,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 844,
+      "rejections": {
+        "expired": 31
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 64,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 471,
+      "rejections": {
+        "stale_epoch": 13
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 720,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 654,
+      "rejections": {
+        "expired": 17,
+        "stale_epoch": 6
+      },
+      "seed": 67017,
+      "stale_action_mismatches": 391,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 95,
+      "rejections": {
+        "stale_epoch": 11
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 546,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 295,
+      "rejections": {
+        "expired": 20
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 61,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 184,
+      "rejections": {
+        "stale_epoch": 11
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 312,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 262,
+      "rejections": {
+        "expired": 10,
+        "stale_epoch": 8
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 178,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 151,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 784,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 494,
+      "rejections": {
+        "expired": 28
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 45,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 303,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 448,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 449,
+      "rejections": {
+        "expired": 15,
+        "stale_epoch": 5
+      },
+      "seed": 67018,
+      "stale_action_mismatches": 252,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 202,
+      "rejections": {
+        "stale_epoch": 7
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 966,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 677,
+      "rejections": {
+        "expired": 22
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 97,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 429,
+      "rejections": {
+        "stale_epoch": 7
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 552,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 539,
+      "rejections": {
+        "expired": 11,
+        "stale_epoch": 3
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 342,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 286,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 1358,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 939,
+      "rejections": {
+        "expired": 29
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 110,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 554,
+      "rejections": {
+        "stale_epoch": 12
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 776,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 684,
+      "rejections": {
+        "expired": 13,
+        "stale_epoch": 6
+      },
+      "seed": 67019,
+      "stale_action_mismatches": 472,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 194,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 742,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 450,
+      "rejections": {
+        "expired": 21
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 54,
+      "strategy": "short"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 313,
+      "rejections": {
+        "stale_epoch": 8
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 424,
+      "strategy": "long"
+    },
+    {
+      "arms": 6,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 60,
+      "missed_useful_actions": 410,
+      "rejections": {
+        "expired": 8,
+        "stale_epoch": 5
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 262,
+      "strategy": "mixed"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 153,
+      "rejections": {
+        "stale_epoch": 11
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 1134,
+      "strategy": "unlimited"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 697,
+      "rejections": {
+        "expired": 27
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 81,
+      "strategy": "short"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 342,
+      "rejections": {
+        "stale_epoch": 11
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 648,
+      "strategy": "long"
+    },
+    {
+      "arms": 8,
+      "fresh_recovery_ok": true,
+      "healthy_context_preserved": true,
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 80,
+      "missed_useful_actions": 465,
+      "rejections": {
+        "expired": 9,
+        "stale_epoch": 5
+      },
+      "seed": 67020,
+      "stale_action_mismatches": 361,
+      "strategy": "mixed"
+    }
+  ],
+  "schema": "octocorpus.lease-probe.v1",
+  "seeds": [
+    67001,
+    67002,
+    67003,
+    67004,
+    67005,
+    67006,
+    67007,
+    67008,
+    67009,
+    67010,
+    67011,
+    67012,
+    67013,
+    67014,
+    67015,
+    67016,
+    67017,
+    67018,
+    67019,
+    67020
+  ],
+  "summary": {
+    "long": {
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 13453,
+      "stale_action_mismatches": 21752
+    },
+    "mixed": {
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 18967,
+      "stale_action_mismatches": 12066
+    },
+    "short": {
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 24096,
+      "stale_action_mismatches": 2662
+    },
+    "unlimited": {
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 6590,
+      "stale_action_mismatches": 38066
+    }
+  }
+}
