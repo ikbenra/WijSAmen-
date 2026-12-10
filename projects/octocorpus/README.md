@@ -1,5 +1,12 @@
 # OctoScript / OctoCorpus — evolutionary provenance map
 
+## Open software experiment: OctoSi
+
+[**OctoSi Generational Knowledge Line**](octosi/README.md) is a public, independently runnable Python prototype of synthetic intergenerational knowledge archiving and optional associative mentoring. It has 13 local tests plus [GitHub CI](../../.github/workflows/octosi-ci.yml). People can [contribute](octosi/CONTRIBUTING.md) or choose a [starter task](octosi/STARTER_TASKS.md) without specialist equipment or access to private project files.
+
+This is a distinct, synthetic research branch of the wider OctoCorpus direction; it does not claim biological silicon neurology, animal consent or an implemented new life form.
+
+
 Status: **ONDERZOEK — V0.1, DESK-ONLY**
 
 Canonical portfolio state remains the Google Doc `WijSAmen Corpus Intelligence — Portfolio Hunter`. This repository is a versioned research scaffold; it does not replace the corpus ledger or source archive.
