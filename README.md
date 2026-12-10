@@ -10,6 +10,10 @@
 - kennis bewaren, zodat belangrijke inzichten niet opnieuw verdwijnen;
 - klein beginnen, leren van bewijs en daarna gericht opschalen.
 
+## Open meebouwen
+
+- [OctoSi: openbare generatiegeheugen-proef](projects/octocorpus/octosi/README.md) — start met Python, test de code en werk zelfstandig mee aan overdraagbare kennis tussen gesimuleerde generaties. [Bijdragen](projects/octocorpus/octosi/CONTRIBUTING.md) · [Kleine instaptaken](projects/octocorpus/octosi/STARTER_TASKS.md).
+
 ## Begin hier
 
 - [Projectenoverzicht](PROJECTS.md) — actieve richtingen en hun status
