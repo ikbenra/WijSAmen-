@@ -58,6 +58,8 @@ The smoke test checks offline version reporting, compiler, preview, Author impor
 
 ## TUR contribution
 
+See [SUBMIT-TUR.md](SUBMIT-TUR.md) for the ready-to-apply [submission patch](tur-submission.patch) and exact PR steps.
+
 Copy the directories in `tur/` to the TUR repository's `tur/` directory. The recipes use SHA-256-verified source tarballs in `sources/`. From the TUR repository with its documented build environment configured:
 
 ```bash
