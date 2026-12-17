@@ -1,0 +1,3 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Gebruikerssessies, caches en profielen in HOME blijven bewust behouden.
+exit 0

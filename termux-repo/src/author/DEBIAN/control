@@ -1,0 +1,7 @@
+Package: hypnotts-author-wijsamen
+Version: 1.0.0-1
+Architecture: all
+Depends: python, hypnotts-wijsamen (>= 4.0.1-3)
+Suggests: termux-api
+Maintainer: WijSAmen
+Description: Externe-AI promptarchitect, import, lint en validatie voor HypnoTTS4

@@ -1,0 +1,515 @@
+#!/data/data/com.termux/files/usr/bin/python
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+VERSION = "1.0.0"
+
+HOME = Path.home()
+BASE = HOME / "hypnotts"
+PROMPTS = BASE / "prompts"
+SESSIONS = BASE / "sessions"
+COMPILED = BASE / "compiled"
+AUDIO = BASE / "audio"
+CONFIG_DIR = HOME / ".config" / "hypnotts-author"
+PROFILE_PATH = CONFIG_DIR / "profile.json"
+
+DEFAULT_PROFILE = {
+    "blocked_substrings_spoken": ["naar"],
+    "discouraged_words_spoken": ["krijgt", "krijgen", "moet"],
+    "preferred_logic_verbs": [
+        "verdient", "bouwt", "levert", "ondersteunt",
+        "versterkt", "maakt zichtbaar", "bevestigt"
+    ],
+    "design_defaults": {
+        "spoken_layer": "eenvoudig, kort, zintuiglijk, automatisch",
+        "response_rule": "eerst echte of werkelijk ervaren respons, daarna ratificatie en volgende stap",
+        "epistemic_rule": "onderscheid feit, waarneming, voorstelling, betekenis en hypothese",
+        "freedom_rule": "vrije keuze, geen dwang, geen verlies van autonomie"
+    }
+}
+
+TECHNIQUES = {
+    "core": [
+        ("elicitation-ratification-utilization", "lok een kleine echte respons uit, benoem alleen wat werkelijk merkbaar is, gebruik die respons als bewijs voor de volgende stap"),
+        ("response-chaining", "bouw korte cue-responsketens waarin elke stap de volgende voorbereidt"),
+        ("micro-probes", "laat korte stille tests toe om te merken wat echt verandert"),
+        ("implementation-intentions", "koppel concrete cues aan concrete reacties: als X, dan Y"),
+        ("multi-route convergence", "bereik een doeltoestand via minstens twee verschillende routes en verbind ze daarna"),
+        ("future pacing", "oefen de doelcontext pas nadat de toestand al is opgebouwd")
+    ],
+    "sleep": [
+        ("language fading", "verminder taal en instructiedichtheid geleidelijk; langere pauzes, geen wekfase"),
+        ("sleep-compatible automaticity", "gebruik adem, oogleden, zwaarte en gedragenheid zonder prestatie-eis"),
+        ("dream incubation", "laat dromen vrij; bied thema's aan zonder verplichte droominhoud of geheugenopdracht")
+    ],
+    "social": [
+        ("active-alert transfer", "draag de toestand over tot open ogen, staan, spreken en sociale interactie"),
+        ("social cue-response", "oogcontact of vertraging -> uitademen -> warm gezicht -> korte opening"),
+        ("congruence", "laat ogen, mond, stem, tempo en houding dezelfde bedoeling dragen"),
+        ("outcome ratification", "echte prettige reacties worden concrete leerinformatie voor de volgende ontmoeting")
+    ],
+    "somatic": [
+        ("interoceptive pendulation", "wissel tussen neutrale of comfortabele lichaamsplek, lokaal doelgebied en hele lichaam"),
+        ("body-map integration", "houd lokale sensatie binnen een brede lichaamscontext zodat aandacht geen tunnel wordt"),
+        ("sensory discrimination", "scheid gevoelde eigenschap van verklaring of diagnose"),
+        ("protective cueing", "belangrijke lichamelijke signalen blijven beschikbaar; geen pijnamnesie of geforceerde testbeweging")
+    ],
+    "affect": [
+        ("affect blending", "bouw meerdere prettige affecten afzonderlijk en laat ze daarna nieuwe harmonieën vormen"),
+        ("spontaneous imagery", "geef ruimte aan spontaan opkomende beelden en gebruik alleen wat echt iets doet"),
+        ("multisensory imagery", "combineer beeld, klank, lichaamssensatie, ruimte en eventueel zachte auditieve markers"),
+        ("intensity-as-richness", "maak een ervaring rijker door meer aangename kwaliteiten te combineren, niet alleen sterker")
+    ],
+    "imagery": [
+        ("recursive imagery", "laat een beeld zichzelf voeden of uitbreiden via een eenvoudige terugkerende cue"),
+        ("symbolic transformation", "gebruik symbolen als ervaringsdrager zonder ze als externe feiten te presenteren"),
+        ("spatial imagery", "gebruik diepte, afstand, periferie, grootte en beweging om absorptie te ondersteunen")
+    ],
+    "shared_intent": [
+        ("symbolic offering", "laat een positieve toestand innerlijk aanbieden aan een ander zonder claim van overdracht"),
+        ("self-other boundary", "behoud eigenheid en autonomie terwijl verbondenheid wordt ervaren")
+    ]
+}
+
+SYNTAX_GUIDE = r"""
+TOEGESTANE HYPNOTTS4/HYPNOTTS3-SYNTAX
+
+Metadata en netwerk:
+[[meta title="..." version="1.0" target="..."]]
+[[node id="..." target="..." technique="..."]]
+[[link from="..." to="..." relation="..."]]
+
+Stem en basisregie:
+[[actor=colette mood=loving paragraph=700 rate=-8 pitch=0]]
+[[pause=900]]
+[[reset]]
+[[center]]
+[[left=-2 right=-14]]
+[[left_only]]
+[[right_only]]
+
+Binaural/tone:
+[[binaural_bed carrier=180 beat=6 gain=-50 fade=5s]]
+[[binaural carrier=180 beat=6 duration=20s gain=-34 fade=3s]]
+[[tone side=both freq=392.00 duration=1800ms gain=-31 fade=700ms]]
+
+Meervoudige routes:
+[[layer label="..." mode=weave gap=700ms]]
+[[route name="route1" actor=fenna mood=soft rate=-8 pitch=-1]]
+gesproken tekst
+[[/route]]
+[[route name="route2" actor=colette mood=loving rate=-8 pitch=0]]
+gesproken tekst
+[[/route]]
+[[bridge actor=colette mood=loving rate=-7]]
+gesproken brug
+[[/bridge]]
+[[/layer]]
+
+layer mode mag zijn: sequential, weave, dual.
+Bij dual: eerste route delay minimaal 1ms; bijvoorbeeld delay=1ms.
+
+Bewijsdragende stap:
+[[proof
+ label="..."
+ fact="..."
+ result="..."
+ bridge="..."
+ test="..."
+ actor=fenna mood=focus pause=700ms
+]]
+
+Microtest:
+[[probe
+ label="..."
+ metric="ease"
+ prompt="..."
+ pause=6s
+ actor=colette mood=soft
+]]
+
+Cue-respons:
+[[ifthen
+ label="..."
+ cue="Wanneer ..."
+ response="..."
+ bridge="..."
+ actor=fenna mood=focus pause=500ms
+]]
+
+Response-chain:
+[[chain
+ label="..."
+ steps="Stap 1.|Stap 2.|Stap 3."
+ repeat=2
+ pause=350ms
+ gap=850ms
+ actor=fenna mood=focus
+]]
+
+Herhaling:
+[[repeat times=2 gap=850ms]]
+... geldige regie ...
+[[/repeat]]
+
+Context-transfer:
+[[transfer
+ label="..."
+ context="..."
+ cue="..."
+ response="..."
+ bridge="..."
+ actor=fenna mood=awake pause=600ms
+]]
+
+Gebruik alleen syntax uit deze lijst. Geen nieuwe tags verzinnen.
+"""
+
+def ensure_dirs():
+    for p in (PROMPTS, SESSIONS, COMPILED, AUDIO, CONFIG_DIR):
+        p.mkdir(parents=True, exist_ok=True)
+    if not PROFILE_PATH.exists():
+        PROFILE_PATH.write_text(json.dumps(DEFAULT_PROFILE, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def load_profile():
+    ensure_dirs()
+    try:
+        return json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return DEFAULT_PROFILE.copy()
+
+def ask(label, default=""):
+    suffix = f" [{default}]" if default else ""
+    try:
+        value = input(f"{label}{suffix}: ").strip()
+    except EOFError:
+        value = ""
+    return value or default
+
+def slugify(value):
+    value = value.lower().strip()
+    value = re.sub(r"[^a-z0-9]+", "_", value)
+    return value.strip("_") or "sessie"
+
+def choose_techniques(spec):
+    hay = " ".join(str(v) for v in spec.values()).lower()
+    cats = ["core"]
+    if spec["end_mode"] == "slaap" or any(k in hay for k in ["slaap", "nacht", "droom"]):
+        cats.append("sleep")
+    if any(k in hay for k in ["sociaal", "mensen", "contact", "hulp", "stad", "gesprek", "verkopen", "samenwerking"]):
+        cats.append("social")
+    if any(k in hay for k in ["lichaam", "spier", "kuit", "herstel", "somatisch", "pijn", "adem", "neurologie"]):
+        cats.append("somatic")
+    if any(k in hay for k in ["gevoel", "vreugde", "warmte", "liefde", "geluk", "symfonie", "plezier", "emotie"]):
+        cats.append("affect")
+    if any(k in hay for k in ["licht", "bol", "beeld", "visual", "kleur", "landschap", "imagery", "verbeeld"]):
+        cats.append("imagery")
+    if any(k in hay for k in ["delen", "andere bewustzijn", "mentale band", "verbondenheid", "opdragen"]):
+        cats.append("shared_intent")
+    result = []
+    seen = set()
+    for cat in cats:
+        if cat in seen:
+            continue
+        seen.add(cat)
+        result.extend(TECHNIQUES[cat])
+    return result
+
+def build_prompt(spec, profile):
+    techniques = choose_techniques(spec)
+    technique_text = "\n".join(f"- {name}: {desc}" for name, desc in techniques)
+    blocked = ", ".join(profile.get("blocked_substrings_spoken", [])) or "(geen)"
+    discouraged = ", ".join(profile.get("discouraged_words_spoken", [])) or "(geen)"
+    preferred = ", ".join(profile.get("preferred_logic_verbs", [])) or "(geen voorkeur)"
+
+    if spec["end_mode"] == "slaap":
+        ending = (
+            "Dit is een slaapsessie. Bouw GEEN wekfase in. "
+            "Laat taal en instructiedichtheid tegen het einde afnemen en eindig met lange pauzes. "
+            "Belangrijke lichamelijke signalen mogen, indien relevant, voldoende helderheid oproepen."
+        )
+    else:
+        ending = (
+            "Dit is een wakker eindigende sessie. Gebruik een expliciete active-alert transfer en "
+            "eindig volledig helder, georiënteerd en functioneel."
+        )
+
+    return f"""JE TAAK
+Ontwerp één volledige, technisch geldige HypnoTTS4-sessie in .hypx-formaat voor de WijSAmen HypnoTTS Termux-pkg.
+
+SESSIEBRIEF
+Titel/werknaam: {spec['title']}
+Primair doel: {spec['goal']}
+Gebruikssituatie: {spec['context']}
+Gewenste ervaringen/gevoelens: {spec['feelings']}
+Lichamelijke focus: {spec['body_focus']}
+Beeldspraak of motieven: {spec['imagery']}
+Sociale/gedragsmatige toepassing: {spec['social']}
+Gewenste duur: {spec['duration']}
+Eindmodus: {spec['end_mode']}
+Extra wensen: {spec['notes']}
+Te vermijden in deze specifieke sessie: {spec['avoid']}
+
+ONTWERPMETHODE
+Maak geen lange reeks affirmaties. Bouw een hypnotische architectuur.
+
+Gebruik bij voorkeur:
+{technique_text}
+
+Harde ontwerpregels:
+1. Bouw eerst een kleine echte of werkelijk ervaren respons op.
+2. Ratificeer alleen wat de luisteraar werkelijk kan merken.
+3. Gebruik die respons als bewijs voor de volgende stap.
+4. Gebruik waar zinvol minstens twee verschillende routes tot dezelfde doeltoestand.
+5. Verbind de routes met een bridge en laat de gecombineerde toestand een volgend onderdeel ondersteunen.
+6. Gebruik concrete cue -> respons-koppelingen voor gedrag buiten de sessie.
+7. Gebruik micro-probes om respons te testen zonder prestatie-eis.
+8. Gesproken taal blijft simpel, zintuiglijk en automatisch. Complexiteit zit in de architectuur, niet in uitleg aan de luisteraar.
+9. Maak een netwerk met [[node]] en [[link]]. Geen isolated nodes en geen ongeldige links.
+10. Gebruik alleen tags uit de syntaxhandleiding hieronder.
+11. Geen claims van bovennatuurlijke werking, telepathie, gegarandeerde genezing of absolute controle. Symbolische of innerlijke beleving mag krachtig zijn, maar houd feit en voorstelling onderscheidbaar.
+12. Geen memory-recovery of suggesties die onbekende herinneringen als feiten produceren.
+13. Bij lichamelijke focus: geen pijnamnesie of diagnostische claims; echte signalen blijven beschikbaar.
+14. Vrijheid en autonomie blijven behouden. Geen dwangtaal.
+15. Als een techniek niet functioneel bij het doel past, gebruik hem niet alleen omdat hij beschikbaar is.
+16. Elke belangrijke gewenste toestand moet via minstens één concrete test, ratificatie of cue aan de werkelijkheid gekoppeld zijn.
+17. Gebruik zachte toon/binaural-markers alleen als muzikale of attentionele regie, niet als magische frequentieclaim.
+18. {ending}
+
+PERSOONLIJKE TAALREGELS
+- In GESPROKEN tekst mag de substring '{blocked}' niet voorkomen.
+- Vermijd in gesproken tekst bij voorkeur: {discouraged}.
+- Kies waar logisch liever werkwoorden die een relatie dragen, zoals: {preferred}.
+- Comments en metadata mogen technisch zijn; gesproken tekst moet eenvoudig blijven.
+- Controleer de VOLLEDIGE gesproken laag vóór je antwoordt.
+
+KWALITEITSCHECK VOOR JE ANTWOORD
+Controleer intern:
+- geldige nesting van layer/route/bridge/repeat;
+- dual-route delay links minimaal 1ms;
+- elk node-id uniek;
+- elke link verwijst tot bestaande nodes;
+- minstens één evidence/ratification loop;
+- minstens één cue-response indien het doel gedrag buiten trance bevat;
+- minstens één microprobe;
+- geen verboden substring in gesproken tekst;
+- eindmodus klopt;
+- geen nieuwe tags verzonnen.
+
+{SYNTAX_GUIDE}
+
+UITVOERCONTRACT
+Geef EXACT één fenced code block met taalmarkering hypx.
+Geen inleiding.
+Geen uitleg achteraf.
+Geen markdown buiten dat ene code block.
+"""
+
+def cmd_new(_args):
+    ensure_dirs()
+    print("HypnoTTS Session Architect\n")
+    spec = {
+        "title": ask("Werknaam van de sessie", "nieuwe sessie"),
+        "goal": ask("Wat moet deze sessie vooral mogelijk maken?"),
+        "context": ask("Wanneer/waar ga je hem gebruiken?", "zittend of liggend op veilige plek"),
+        "feelings": ask("Welke gevoelens/toestanden wil je vooral ervaren?"),
+        "body_focus": ask("Lichamelijke focus, indien relevant", "geen specifieke"),
+        "imagery": ask("Gewenste beeldspraak/motieven", "vrij"),
+        "social": ask("Sociale of gedragsmatige toepassing", "geen specifieke"),
+        "duration": ask("Gewenste duur", "15-25 minuten"),
+        "end_mode": ask("Eindmodus: wakker of slaap", "wakker").lower(),
+        "avoid": ask("Wat wil je in deze sessie vermijden?", "geen extra bijzonderheden"),
+        "notes": ask("Overige wensen", "geen")
+    }
+    if spec["end_mode"] not in ("wakker", "slaap"):
+        spec["end_mode"] = "wakker"
+
+    prompt = build_prompt(spec, load_profile())
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    out = PROMPTS / f"{slugify(spec['title'])}_{stamp}_AI_PROMPT.txt"
+    out.write_text(prompt, encoding="utf-8")
+    print(f"\nPrompt opgeslagen:\n{out}")
+
+    clip = shutil.which("termux-clipboard-set")
+    if clip:
+        try:
+            subprocess.run([clip], input=prompt, text=True, check=True)
+            print("\nPrompt staat ook op het Android-klembord.")
+        except Exception:
+            pass
+    else:
+        print("\nOptioneel voor automatische klembordkoppeling:")
+        print("  pkg install termux-api")
+
+    print("\nPlak de prompt in ChatGPT of Gemini.")
+    print("Neem het antwoord daarna terug met:")
+    print("  hypnotts-author clipboard --play")
+    print("of:")
+    print("  hypnotts-author import antwoord.txt --play")
+
+def read_source(path=None, clipboard=False):
+    if clipboard:
+        getter = shutil.which("termux-clipboard-get")
+        if not getter:
+            raise SystemExit("termux-clipboard-get ontbreekt. Optioneel: pkg install termux-api")
+        result = subprocess.run([getter], capture_output=True, text=True)
+        if result.returncode != 0:
+            raise SystemExit("Kon Android-klembord niet lezen.")
+        return result.stdout
+    p = Path(path).expanduser()
+    if not p.exists():
+        raise SystemExit(f"Bestand niet gevonden: {p}")
+    return p.read_text(encoding="utf-8")
+
+def extract_hypx(text):
+    blocks = re.findall(r"```(?:hypx|text)?\s*(.*?)```", text, flags=re.I | re.S)
+    if blocks:
+        blocks.sort(key=lambda b: sum(tag in b for tag in ("[[meta", "[[node", "[[layer", "[[proof")), reverse=True)
+        return blocks[0].strip() + "\n"
+    if "[[" in text:
+        return text.strip() + "\n"
+    raise SystemExit("Geen .hypx-code gevonden in de AI-uitvoer.")
+
+def spoken_text(src):
+    src = re.sub(r"(?m)^\s*#.*$", "", src)
+    src = re.sub(r"\[\[.*?\]\]", " ", src, flags=re.S)
+    return src
+
+def local_lint(src, profile):
+    spoken = spoken_text(src)
+    errors = []
+    warnings = []
+    for token in profile.get("blocked_substrings_spoken", []):
+        if token and re.search(re.escape(token), spoken, re.I):
+            errors.append(f"verboden gesproken substring gevonden: {token!r}")
+    for word in profile.get("discouraged_words_spoken", []):
+        if word and re.search(r"\b" + re.escape(word) + r"\b", spoken, re.I):
+            warnings.append(f"afgeraden gesproken woord gevonden: {word!r}")
+    if "[[layer" in src and "[[/layer]]" not in src:
+        errors.append("layer geopend maar niet gesloten")
+    return errors, warnings
+
+def validate_and_save(raw, name=None):
+    ensure_dirs()
+    src = extract_hypx(raw)
+    errors, warnings = local_lint(src, load_profile())
+    for warning in warnings:
+        print("WAARSCHUWING:", warning)
+    if errors:
+        print("\nLokale lint mislukt:")
+        for error in errors:
+            print(" -", error)
+        raise SystemExit(2)
+
+    title_match = re.search(r'\[\[meta[^\]]*title="([^"]+)"', src, re.I)
+    title = name or (title_match.group(1) if title_match else "ai_sessie")
+    slug = slugify(title)
+    session = SESSIONS / f"{slug}.hypx"
+    compiled = COMPILED / f"{slug}.compiled.hyp"
+    session.write_text(src, encoding="utf-8")
+
+    if not shutil.which("hypnotts4"):
+        print("hypnotts4 ontbreekt.")
+        print("Installeer eerst de WijSAmen HypnoTTS-pkg.")
+        raise SystemExit(3)
+
+    doctor = shutil.which("hypnotts-doctor")
+    if doctor:
+        print("=== Preflight ===")
+        subprocess.run([doctor], check=False)
+
+    print("\n=== Architectuurcontrole + compile ===")
+    result = subprocess.run([
+        "hypnotts4", str(session),
+        "--architecture", "--compile-only",
+        "--compiled", str(compiled)
+    ])
+    if result.returncode != 0:
+        print("\nSessie is bewaard maar NIET goedgekeurd:")
+        print(session)
+        raise SystemExit(result.returncode)
+
+    print("\nSessie goedgekeurd en bewaard:")
+    print(session)
+    return session, slug
+
+def play_session(session, slug):
+    out = AUDIO / f"{slug}.m4a"
+    print("\n=== Render ===")
+    result = subprocess.run(["hypnotts4", str(session), "-o", str(out), "--no-play"])
+    if result.returncode != 0:
+        raise SystemExit(result.returncode)
+    if shutil.which("mpv"):
+        print("\n=== Afspelen ===")
+        subprocess.run(["mpv", "--no-video", "--no-resume-playback", str(out)])
+    else:
+        print(f"\nAudio gemaakt: {out}")
+        print("mpv ontbreekt. Installeer met: pkg install mpv")
+
+def cmd_import(args):
+    session, slug = validate_and_save(read_source(args.file), args.name)
+    if args.play:
+        play_session(session, slug)
+
+def cmd_clipboard(args):
+    session, slug = validate_and_save(read_source(clipboard=True), args.name)
+    if args.play:
+        play_session(session, slug)
+
+def cmd_doctor(_args):
+    ensure_dirs()
+    print("HypnoTTS Session Architect", VERSION)
+    print("Profile:", PROFILE_PATH)
+    print("hypnotts4:", shutil.which("hypnotts4") or "ONTBREEKT")
+    print("hypnotts-doctor:", shutil.which("hypnotts-doctor") or "ONTBREEKT")
+    print("termux-clipboard-set:", shutil.which("termux-clipboard-set") or "optioneel ontbreekt")
+    print("termux-clipboard-get:", shutil.which("termux-clipboard-get") or "optioneel ontbreekt")
+    if shutil.which("hypnotts-doctor"):
+        subprocess.run(["hypnotts-doctor"])
+
+def cmd_profile(_args):
+    ensure_dirs()
+    print(PROFILE_PATH)
+    print(PROFILE_PATH.read_text(encoding="utf-8"))
+
+def main():
+    ensure_dirs()
+    parser = argparse.ArgumentParser(
+        prog="hypnotts-author",
+        description="Promptarchitect en import/validatielaag voor externe AI -> HypnoTTS4."
+    )
+    parser.add_argument("--version", action="version", version=VERSION)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("new", help="vraag sessiedoel uit en maak prompt voor ChatGPT/Gemini")
+    p.set_defaults(func=cmd_new)
+
+    p = sub.add_parser("import", help="importeer AI-antwoord uit bestand")
+    p.add_argument("file")
+    p.add_argument("--name")
+    p.add_argument("--play", action="store_true")
+    p.set_defaults(func=cmd_import)
+
+    p = sub.add_parser("clipboard", help="importeer AI-antwoord vanaf Android-klembord")
+    p.add_argument("--name")
+    p.add_argument("--play", action="store_true")
+    p.set_defaults(func=cmd_clipboard)
+
+    p = sub.add_parser("doctor", help="controleer authoring- en HypnoTTS-omgeving")
+    p.set_defaults(func=cmd_doctor)
+
+    p = sub.add_parser("profile", help="toon persoonlijke authoring-profiel")
+    p.set_defaults(func=cmd_profile)
+
+    args = parser.parse_args()
+    args.func(args)
+
+if __name__ == "__main__":
+    main()

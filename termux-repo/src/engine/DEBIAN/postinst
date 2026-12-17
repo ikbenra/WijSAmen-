@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+echo
+echo "HypnoTTS WijSAmen is geïnstalleerd."
+echo "Eerste controle:"
+"$PREFIX/bin/hypnotts-doctor" --postinstall || true
+echo
+echo "Commando's:"
+echo "  hypnotts-doctor          controle + concrete adviezen"
+echo "  hypnotts-setup --fix-core  optionele automatische kernreparatie"
+echo "  hypnotts-setup --online    echte Edge-TTS stemtest"
+echo "  hypnotts4 --version"
+exit 0

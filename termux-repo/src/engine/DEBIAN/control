@@ -1,0 +1,11 @@
+Package: hypnotts-wijsamen
+Version: 4.0.1-3
+Architecture: all
+Maintainer: WijSAmen
+Depends: bash, python, python-pip, ffmpeg, mpv, ca-certificates
+Suggests: termux-api
+Section: utils
+Priority: optional
+Description: HypnoTTS3/4 hypnosis audio compiler and renderer for Termux
+ HypnoTTS3 audio engine plus HypnoTTS4 evidence-aware network compiler,
+ with preflight diagnostics, guided setup and explicit dependency advice.

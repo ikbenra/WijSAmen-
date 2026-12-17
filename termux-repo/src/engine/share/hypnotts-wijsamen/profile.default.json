@@ -1,0 +1,12 @@
+{
+  "blocked_substrings": ["naar"],
+  "warn_words": {
+    "krijgt": "Overweeg: verdient / bouwt / levert / wordt beschikbaar.",
+    "krijgen": "Overweeg: verdienen / opbouwen / opleveren / beschikbaar worden.",
+    "moet": "Overweeg alleen indien functioneel; permissieve of bewijsdragende formulering kan beter passen."
+  },
+  "max_negative_markers": 12,
+  "negative_markers": [
+    "ramp", "hopeloos", "mislukken", "falen", "wantrouwen", "respectloos", "ondraaglijk"
+  ]
+}

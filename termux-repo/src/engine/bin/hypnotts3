@@ -1,0 +1,33 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -u
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+ENGINE="$PREFIX/lib/hypnotts-wijsamen/hypnotts3.py"
+DOCTOR="$PREFIX/bin/hypnotts-doctor"
+
+NEED_AUDIO=1
+PLAYBACK_REQUIRED=1
+for arg in "$@"; do
+  case "$arg" in
+    --preview|--actors|--moods|--clear-cache|-h|--help)
+      NEED_AUDIO=0
+      ;;
+    --no-play)
+      PLAYBACK_REQUIRED=0
+      ;;
+  esac
+done
+
+if [ "$NEED_AUDIO" = "1" ]; then
+  DOCTOR_ARGS=(--required --quiet-success)
+  if [ "$PLAYBACK_REQUIRED" = "1" ]; then
+    DOCTOR_ARGS+=(--playback-required)
+  fi
+  "$DOCTOR" "${DOCTOR_ARGS[@]}" || {
+    echo >&2
+    echo "HypnoTTS3 start niet met renderen totdat de vereiste onderdelen klaar zijn." >&2
+    echo "Voer uit: hypnotts-doctor" >&2
+    exit 20
+  }
+fi
+
+exec python "$ENGINE" "$@"

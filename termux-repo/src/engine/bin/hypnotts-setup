@@ -1,0 +1,50 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -u
+
+usage() {
+  cat <<'EOF'
+Gebruik:
+  hypnotts-setup              controle + aanwijzingen
+  hypnotts-setup --online     ook echte Edge-TTS stemtest
+  hypnotts-setup --fix-core   installeer kernpakketten en update edge-tts
+  hypnotts-setup --storage    start Android-opslagtoestemming
+
+--fix-core verandert alleen de expliciet genoemde kernonderdelen:
+python/ffmpeg/mpv via pkg en edge-tts via pip.
+EOF
+}
+
+case "${1:-}" in
+  "")
+    exec hypnotts-doctor
+    ;;
+  --online)
+    exec hypnotts-doctor --online
+    ;;
+  --storage)
+    if command -v termux-setup-storage >/dev/null 2>&1; then
+      exec termux-setup-storage
+    else
+      echo "termux-setup-storage ontbreekt. Controleer je Termux-installatie."
+      exit 1
+    fi
+    ;;
+  --fix-core)
+    echo "De volgende acties worden uitgevoerd:"
+    echo "  pkg install -y python ffmpeg mpv"
+    echo "  python -m pip install -U 'edge-tts>=7.3.1'"
+    echo
+    pkg install -y python ffmpeg mpv || exit 1
+    python -m pip install -U 'edge-tts>=7.3.1' || exit 1
+    echo
+    echo "Opnieuw controleren:"
+    exec hypnotts-doctor --online
+    ;;
+  -h|--help)
+    usage
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac

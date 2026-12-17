@@ -1,0 +1,28 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+HOME_DIR="${HOME:-/data/data/com.termux/files/home}"
+STAMP="$(date +%Y%m%d-%H%M%S 2>/dev/null || echo preinstall)"
+BACKUP="$HOME_DIR/hypnotts/pkg-backup-$STAMP"
+MADE=0
+
+backup_one() {
+  src="$1"
+  name="$2"
+  [ -f "$src" ] || return 0
+  if [ "$MADE" = "0" ]; then
+    mkdir -p "$BACKUP"
+    MADE=1
+  fi
+  cp -p "$src" "$BACKUP/$name"
+}
+
+backup_one "$PREFIX/bin/hypnotts3" bin-hypnotts3
+backup_one "$PREFIX/bin/hypnotts4" bin-hypnotts4
+backup_one "$HOME_DIR/hypnotts/hypnotts3.py" home-hypnotts3.py
+backup_one "$HOME_DIR/hypnotts/hypnotts4.py" home-hypnotts4.py
+
+if [ "$MADE" = "1" ]; then
+  echo "Bestaande HypnoTTS-bestanden veiliggesteld in: $BACKUP"
+fi
+exit 0

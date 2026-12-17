@@ -1,0 +1,255 @@
+#!/data/data/com.termux/files/usr/bin/python
+from __future__ import annotations
+
+import argparse
+import asyncio
+import importlib.metadata
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+MIN_EDGE = (7, 3, 1)
+PREFIX = Path(os.environ.get("PREFIX", "/data/data/com.termux/files/usr"))
+LIB = PREFIX / "lib" / "hypnotts-wijsamen"
+
+
+def version_tuple(text: str) -> tuple[int, ...]:
+    out = []
+    for part in text.replace("-", ".").split("."):
+        digits = "".join(ch for ch in part if ch.isdigit())
+        if digits:
+            out.append(int(digits))
+        else:
+            break
+    return tuple(out or [0])
+
+
+def item(name: str, ok: bool, required: bool, detail: str, fix: str | None = None) -> dict[str, Any]:
+    return {
+        "name": name,
+        "ok": ok,
+        "required": required,
+        "detail": detail,
+        "fix": fix,
+    }
+
+
+def command_ok(name: str) -> str | None:
+    return shutil.which(name)
+
+
+def profile_check() -> tuple[bool, str]:
+    profile = Path.home() / ".config" / "hypnotts4" / "profile.json"
+    if not profile.exists():
+        return True, "geen eigen profiel; ingebouwde lintregels worden gebruikt"
+    try:
+        json.loads(profile.read_text(encoding="utf-8"))
+        return True, f"geldig JSON-profiel: {profile}"
+    except Exception as exc:
+        return False, f"ongeldig profiel {profile}: {exc}"
+
+
+def ffmpeg_filter_check() -> tuple[bool, str]:
+    if not shutil.which("ffmpeg"):
+        return False, "ffmpeg ontbreekt"
+    try:
+        p = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-filters"],
+            capture_output=True, text=True, timeout=15
+        )
+        text = (p.stdout or "") + (p.stderr or "")
+        needed = ["equalizer", "acompressor", "highpass", "lowpass"]
+        missing = [x for x in needed if x not in text]
+        if missing:
+            return False, "ffmpeg mist filters: " + ", ".join(missing)
+        return True, "benodigde audiofilters aanwezig"
+    except Exception as exc:
+        return False, f"ffmpeg-filtertest kon niet worden uitgevoerd: {exc}"
+
+
+async def online_voice_check() -> tuple[bool, str]:
+    try:
+        import edge_tts  # type: ignore
+        voices = await asyncio.wait_for(edge_tts.list_voices(), timeout=20)
+        names = {v.get("ShortName") for v in voices}
+        required = {"nl-NL-FennaNeural", "nl-NL-ColetteNeural", "nl-NL-MaartenNeural"}
+        missing = sorted(required - names)
+        if missing:
+            return False, "verbinding werkt, maar stemmen ontbreken: " + ", ".join(missing)
+        return True, "Edge-TTS online bereikbaar; Nederlandse stemmen gevonden"
+    except Exception as exc:
+        return False, f"online stemtest mislukt: {exc}"
+
+
+def collect(online: bool = False, playback_required: bool = False) -> list[dict[str, Any]]:
+    checks: list[dict[str, Any]] = []
+
+    py_ok = sys.version_info >= (3, 10)
+    checks.append(item(
+        "Python", py_ok, True,
+        f"{sys.version.split()[0]} via {sys.executable}",
+        "pkg install python" if not py_ok else None,
+    ))
+
+    for engine in ("hypnotts3.py", "hypnotts4.py"):
+        p = LIB / engine
+        checks.append(item(
+            engine, p.exists(), True,
+            str(p) if p.exists() else f"ontbreekt in {LIB}",
+            "pkg reinstall hypnotts-wijsamen" if not p.exists() else None,
+        ))
+
+    ffmpeg = command_ok("ffmpeg")
+    checks.append(item(
+        "ffmpeg", bool(ffmpeg), True,
+        ffmpeg or "ontbreekt",
+        "pkg install ffmpeg" if not ffmpeg else None,
+    ))
+
+    ffprobe = command_ok("ffprobe")
+    checks.append(item(
+        "ffprobe", bool(ffprobe), True,
+        ffprobe or "ontbreekt",
+        "pkg install ffmpeg" if not ffprobe else None,
+    ))
+
+    mpv = command_ok("mpv")
+    checks.append(item(
+        "mpv", bool(mpv), playback_required,
+        mpv or "ontbreekt; renderen met --no-play blijft mogelijk",
+        "pkg install mpv" if not mpv else None,
+    ))
+
+    edge_ok = False
+    edge_detail = "edge-tts niet geïnstalleerd"
+    try:
+        ver = importlib.metadata.version("edge-tts")
+        edge_ok = version_tuple(ver) >= MIN_EDGE
+        edge_detail = f"edge-tts {ver}"
+        if not edge_ok:
+            edge_detail += "; minimaal 7.3.1 aanbevolen"
+    except importlib.metadata.PackageNotFoundError:
+        pass
+    except Exception as exc:
+        edge_detail = f"edge-tts controlefout: {exc}"
+    checks.append(item(
+        "edge-tts", edge_ok, True, edge_detail,
+        "python -m pip install -U 'edge-tts>=7.3.1'" if not edge_ok else None,
+    ))
+
+    filt_ok, filt_detail = ffmpeg_filter_check()
+    checks.append(item(
+        "ffmpeg audiofilters", filt_ok, True, filt_detail,
+        "pkg reinstall ffmpeg" if ffmpeg and not filt_ok else ("pkg install ffmpeg" if not ffmpeg else None),
+    ))
+
+    profile_ok, profile_detail = profile_check()
+    checks.append(item(
+        "HypnoTTS4 profiel", profile_ok, True, profile_detail,
+        "mv ~/.config/hypnotts4/profile.json ~/.config/hypnotts4/profile.json.bad" if not profile_ok else None,
+    ))
+
+    try:
+        free = shutil.disk_usage(Path.home()).free
+        free_mb = free // (1024 * 1024)
+        disk_ok = free >= 750 * 1024 * 1024
+        detail = f"ongeveer {free_mb} MiB vrij in HOME"
+    except Exception as exc:
+        disk_ok = True
+        detail = f"vrije ruimte niet gemeten: {exc}"
+    checks.append(item(
+        "vrije opslag", disk_ok, False, detail,
+        "df -h \"$HOME\"" if not disk_ok else None,
+    ))
+
+    storage = Path.home() / "storage" / "shared"
+    checks.append(item(
+        "gedeelde opslag", storage.exists(), False,
+        str(storage) if storage.exists() else "Termux-opslagkoppeling ontbreekt",
+        "termux-setup-storage" if not storage.exists() else None,
+    ))
+
+    wake = command_ok("termux-wake-lock")
+    checks.append(item(
+        "wake-lock", bool(wake), False,
+        wake or "optioneel; starters kunnen zonder wake-lock werken",
+        "pkg install termux-api  # en zorg dat de Termux:API Android-app passend is geïnstalleerd" if not wake else None,
+    ))
+
+    rish = command_ok("rish")
+    checks.append(item(
+        "rish", bool(rish), False,
+        rish or "optioneel; alleen nodig voor geautomatiseerde Android-systeemacties zoals vliegtuigstand",
+        "Stel Shizuku/rish alleen in als je die optionele functies wilt gebruiken." if not rish else None,
+    ))
+
+    if online:
+        ok, detail = asyncio.run(online_voice_check())
+        checks.append(item(
+            "Edge-TTS online stemtest", ok, False, detail,
+            "Controleer internet; voer daarna: python -m pip install -U 'edge-tts>=7.3.1'" if not ok else None,
+        ))
+
+    return checks
+
+
+def print_human(checks: list[dict[str, Any]], quiet_success: bool = False) -> None:
+    required_bad = [c for c in checks if c["required"] and not c["ok"]]
+    optional_bad = [c for c in checks if not c["required"] and not c["ok"]]
+
+    if not quiet_success or required_bad:
+        print("HypnoTTS Doctor")
+        print("=" * 58)
+        for c in checks:
+            if quiet_success and c["ok"]:
+                continue
+            mark = "OK" if c["ok"] else ("FOUT" if c["required"] else "INFO")
+            req = "vereist" if c["required"] else "optioneel"
+            print(f"[{mark:4}] {c['name']} ({req})")
+            print(f"       {c['detail']}")
+            if c.get("fix") and not c["ok"]:
+                print(f"       Advies: {c['fix']}")
+
+    if not required_bad:
+        if not quiet_success:
+            print("\nKernomgeving: KLAAR")
+            if optional_bad:
+                print("Optionele mogelijkheden kunnen nog worden ingesteld; renderen kan al.")
+    else:
+        print("\nKernomgeving: NOG NIET KLAAR")
+        print("Voer de adviezen hierboven uit en herhaal: hypnotts-doctor")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Controleer HypnoTTS vóór renderen en geef concrete herstelcommando's.")
+    ap.add_argument("--json", action="store_true", help="machineleesbare uitvoer")
+    ap.add_argument("--required", action="store_true", help="retourcode 2 zodra een vereist onderdeel ontbreekt")
+    ap.add_argument("--quiet-success", action="store_true", help="toon bij succes zo min mogelijk")
+    ap.add_argument("--online", action="store_true", help="test Edge-TTS internetverbinding en Nederlandse stemmen")
+    ap.add_argument("--postinstall", action="store_true", help="compacte controle na pakketinstallatie")
+    ap.add_argument("--playback-required", action="store_true", help="behandel mpv als vereist voor deze run")
+    args = ap.parse_args()
+
+    checks = collect(online=args.online, playback_required=args.playback_required)
+    bad_required = [c for c in checks if c["required"] and not c["ok"]]
+
+    if args.json:
+        print(json.dumps({
+            "ok": not bad_required,
+            "required_failures": [c["name"] for c in bad_required],
+            "checks": checks,
+        }, ensure_ascii=False, indent=2))
+    else:
+        print_human(checks, quiet_success=args.quiet_success and not args.postinstall)
+
+    if args.required and bad_required:
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
