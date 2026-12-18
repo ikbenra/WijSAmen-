@@ -1,0 +1,77 @@
+{
+  "all_checks_pass": true,
+  "artifact": {
+    "downloaded": true,
+    "durable_copy": "STORAGE_RESULT_V01.json",
+    "exact_bytes_match_local": true,
+    "expires": "2027-01-17",
+    "id": 17234096336,
+    "report_sha256": "e7e71384809806a585d177b630e36a3cc2b3d9a0459bd1f0d2c4335353e8de44",
+    "zip_sha256": "0e9a3f62c2a18a26216b6d8223344c307452ef903ee26f6d0dc15365cc58439e"
+  },
+  "biological_source": {
+    "doi": "10.1016/j.cell.2023.05.004",
+    "status": "peer-reviewed primary background",
+    "transfer_status": "hypothetical engineering analogy, not biological storage evidence",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0092867423005238"
+  },
+  "branch": "octocorpus/triad-consciousness-v01",
+  "clean_new_recovered": 40,
+  "clean_old_receipts_refused": 40,
+  "cloud": {
+    "job": 155194777403,
+    "run": 50312706145,
+    "status": "completed/success",
+    "tests_passed": 67
+  },
+  "date": "2026-12-18",
+  "evidence": "SYNTHETIC_ARM_REPLAY_AND_REAL_LOCAL_PROCESS_TERMINATION_AND_CI",
+  "falsifier": "unacknowledged or conflicting state is silently treated as completed, or stale receipt accepted as current",
+  "handoff_for_steward": "PR15 storage-process-interruption gate complete; source/test/limits/next step in AUTONOMY_RUN_007.md. Steward retains board; other owners retain implementations.",
+  "layers": {
+    "fixed_intent_and_bounds": "TRIAD_DIRECTION_V02.md; EVOLUTION-20261203; digital-only/additive-only; no consciousness claim",
+    "historical_memory": "AUTONOMY_RUN_007.md and predecessor records",
+    "mutable_strategy": "STORAGE_PROTOCOL_V01.md; immutable snapshots plus atomic commit publication; strict pair baseline and omission ablation",
+    "verified_current_state": "this record and STORAGE_RESULT_V01.json"
+  },
+  "limits": [
+    "local POSIX process termination, not power-loss durability",
+    "external current receipt remains a trust and availability dependency",
+    "fresh reader process for append mode; pair reader is in the parent",
+    "correlated toy arm bundles; no external blind task benchmark",
+    "unacknowledged publication intentionally refuses instead of guessing completion",
+    "trusted local filesystem; no signatures, multi-host consensus or cleanup",
+    "observed fixed cohort becomes regression data; no fitting or tuning",
+    "history scan and single writer lock; scale/concurrent writer benefit unmeasured",
+    "external receipt publication is not included in atomic commit",
+    "stage objects retained; cleanup policy not implemented",
+    "no physical energy measurement or energy estimate"
+  ],
+  "local_tests_passed": 67,
+  "main_readback_at_start": "956549aacdc7bd72e81c7863e4ebcea9cc205073",
+  "next_gate": "predeclare idempotent reconciliation for durable commit with lost external receipt; test retries/stale receipt/conflicts on fresh seeds",
+  "previous_state": "WORK_STATE_V07.json",
+  "project": "OctoCorpus",
+  "protocol": "STORAGE_PROTOCOL_V01.md",
+  "results": {
+    "append_commit": {
+      "false_confirmation": 0,
+      "old_exact": 240,
+      "refused": 80
+    },
+    "no_payload_check": {
+      "false_confirmation": 120,
+      "old_exact": 0,
+      "refused": 200
+    },
+    "strict_pair": {
+      "false_confirmation": 0,
+      "old_exact": 0,
+      "refused": 320
+    }
+  },
+  "run_record": "AUTONOMY_RUN_007.md",
+  "stage": "append_only_checkpoint_process_interruption_verified",
+  "tested_commit": "696c420c64f520333d8ef38c1296e89b6cdd67bf",
+  "writer_processes_terminated": 640
+}
