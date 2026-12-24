@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "file": "hypnotts-author-wijsamen_1.0.0-1_all.deb",
+      "sha256": "d9aa1a007029448e29c1f57728ded91080113f8b8185afc76ef1659d23964835"
+    },
+    {
+      "file": "hypnotts-wijsamen_4.0.1-3_all.deb",
+      "sha256": "c9f7c5c78621fda5808650f58102d99daf67b4fc05cf3a6c71208d33d7ec75e9"
+    },
+    {
+      "file": "wijsamen-schermbundel_0.1.0-1_all.deb",
+      "sha256": "75a2c34c2efa2c2bf11e9e13ebe9c7148d48e392bd291e6db1538954042fe411"
+    }
+  ]
+}

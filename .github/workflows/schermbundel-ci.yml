@@ -1,0 +1,54 @@
+name: Schermbundel and local APT mirror
+on:
+  push:
+    paths:
+      - 'termux-repo/src/schermbundel/**'
+      - 'termux-repo/tests/test_schermbundel.py'
+      - 'termux-repo/tests/test_wijsamen_repo.py'
+      - 'termux-repo/build-schermbundel.sh'
+      - 'termux-repo/wijsamen-repo-sync.py'
+      - 'termux-repo/packages-lijst.json'
+      - 'termux-repo/packages/*.deb'
+      - '.github/workflows/schermbundel-ci.yml'
+  pull_request:
+    paths:
+      - 'termux-repo/src/schermbundel/**'
+      - 'termux-repo/tests/test_schermbundel.py'
+      - 'termux-repo/tests/test_wijsamen_repo.py'
+      - 'termux-repo/build-schermbundel.sh'
+      - 'termux-repo/wijsamen-repo-sync.py'
+      - 'termux-repo/packages-lijst.json'
+      - 'termux-repo/packages/*.deb'
+      - '.github/workflows/schermbundel-ci.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build reproducible package and verify manifest
+        run: |
+          before=$(sha256sum termux-repo/packages/wijsamen-schermbundel_0.1.0-1_all.deb | cut -d' ' -f1)
+          bash termux-repo/build-schermbundel.sh
+          after=$(sha256sum termux-repo/packages/wijsamen-schermbundel_0.1.0-1_all.deb | cut -d' ' -f1)
+          test "$before" = "$after"
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path('termux-repo')
+          for item in json.loads((root / 'packages-lijst.json').read_text())['packages']:
+              assert hashlib.sha256((root / 'packages' / item['file']).read_bytes()).hexdigest() == item['sha256']
+          PY
+      - name: Test capture, recovery and package index
+        run: python3 -m unittest discover -s termux-repo/tests -p 'test_*.py' -v
+      - name: Build and verify signed local mirror
+        run: |
+          tmp=$(mktemp -d)
+          export HOME="$tmp/home" PREFIX="$tmp/prefix"
+          mkdir -p "$HOME" "$PREFIX"
+          python3 termux-repo/wijsamen-repo-sync.py --manifest termux-repo/packages-lijst.json --offline-pool termux-repo/packages
+          gpg --no-default-keyring --keyring "$PREFIX/etc/apt/keyrings/wijsamen-local.gpg" --verify "$PREFIX/var/lib/wijsamen-apt/repo/InRelease"
+          mkdir -p "$tmp/lists/partial" "$tmp/cache/archives/partial"
+          apt-get -o Dir::Etc::sourcelist="$PREFIX/etc/apt/sources.list.d/wijsamen-local.list" -o Dir::Etc::sourceparts=- -o Dir::State::lists="$tmp/lists" -o Dir::Cache="$tmp/cache" -o APT::Sandbox::User=root update
+          apt-cache -o Dir::Etc::sourcelist="$PREFIX/etc/apt/sources.list.d/wijsamen-local.list" -o Dir::Etc::sourceparts=- -o Dir::State::lists="$tmp/lists" policy wijsamen-schermbundel | grep '0.1.0-1'

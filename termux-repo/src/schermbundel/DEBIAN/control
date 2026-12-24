@@ -1,0 +1,10 @@
+Package: wijsamen-schermbundel
+Version: 0.1.0-1
+Architecture: all
+Maintainer: WijSAmen
+Depends: python, termux-api
+Section: utils
+Priority: optional
+Description: User-controlled screen capture bundles for Termux and Shizuku
+ Captures the active screen through an already authorised rish shell at a
+ target rate of two frames per second, with notification controls and ZIP output.

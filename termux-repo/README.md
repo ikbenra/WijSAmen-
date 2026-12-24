@@ -77,3 +77,30 @@ python -m pip install 'edge-tts>=7.3.1'
 ```
 
 License: MIT (see LICENSE). Third-party dependencies retain their own licenses.
+
+
+## WijSAmen Schermbundel en pakketbron
+
+Het pakket **wijsamen-schermbundel** maakt op verzoek met een bestaande, door jou toegestane Shizuku/rish-verbinding schermafbeeldingen en bewaart elke sessie als één ZIP. Start en stop kunnen via knoppen in het Android-meldingenpaneel terwijl ChatGPT actief is. Zie de [Nederlandse handleiding](src/schermbundel/share/doc/wijsamen-schermbundel/README.md).
+
+Eerste installatie in standaard Termux:
+
+```bash
+pkg install curl
+curl -fL https://raw.githubusercontent.com/ikbenra/WijSAmen-/main/termux-repo/installeer-wijsamen-bron.sh -o "$PREFIX/tmp/wijsamen-bron.sh" && bash "$PREFIX/tmp/wijsamen-bron.sh"
+```
+
+De bron is een **lokaal ondertekende APT-spiegel** van onze pakketten op GitHub. Het installatieprogramma haalt de pakketten via HTTPS op, controleert hun SHA-256 met de lijst op GitHub en ondertekent de APT-index met een sleutel die op jouw telefoon wordt gemaakt. Die lokale ondertekening bewijst op zichzelf niet wie de GitHub-bestanden heeft gepubliceerd; daarvoor vertrouw je de GitHub-verbinding en deze repository. De privésleutel blijft in de privéopslag van Termux.
+
+Nieuwe GitHub-versies ophalen gaat met:
+
+```bash
+wijsamen-repo-sync
+pkg update
+pkg upgrade
+```
+
+De bron wordt niet automatisch gesynchroniseerd bij elke gewone `pkg update`. De bestaande HypnoTTS-pakketten blijven ook in de spiegel beschikbaar.
+
+Voor de meldingsknoppen zijn de bijpassende Termux:API Android-app en meldingsrechten nodig. Voor schermafbeeldingen moeten Shizuku en de geëxporteerde rish-shell al werken. De doelwaarde van twee beelden per seconde, schermtoegang en meldingsacties vereisen nog een proef op het eigen Android-toestel.
+
