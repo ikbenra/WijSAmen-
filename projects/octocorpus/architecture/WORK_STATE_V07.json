@@ -1,0 +1,72 @@
+{
+  "all_checks_pass": true,
+  "artifact": {
+    "downloaded": true,
+    "durable_copy": "RECOVERY_RESULT_V01.json",
+    "exact_bytes_match_local": true,
+    "expires": "2027-01-10",
+    "id": 16530142252,
+    "report_sha256": "be7bbcb533e1db380dcc50eb257961d476592274bb9a68bd6724674b9ffb6ad9",
+    "zip_sha256": "7c128dc79bd413dc44f636390f6f8b4b44007ee7fb74100239bb2274073afe74"
+  },
+  "biological_source": {
+    "doi": "10.1016/j.cell.2023.05.004",
+    "status": "peer-reviewed primary background",
+    "transfer_status": "hypothetical engineering analogy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37295402/"
+  },
+  "branch": "octocorpus/triad-consciousness-v01",
+  "cloud": {
+    "job": 150040138572,
+    "run": 48801418326,
+    "status": "completed/success",
+    "tests_passed": 59
+  },
+  "date": "2026-12-11",
+  "evidence": "SYNTHETIC_SIMULATION_AND_CI",
+  "falsifier": "partial state or rolled-back root is reported as last confirmed state instead of refusing",
+  "handoff_for_steward": "PR15 recovery-contract gate complete; source/test/limits/next step in AUTONOMY_RUN_006.md. Steward retains board; other owners retain implementations.",
+  "layers": {
+    "fixed_intent_and_bounds": "TRIAD_DIRECTION_V02.md; EVOLUTION-20261203; digital-only/additive-only; no consciousness claim",
+    "historical_memory": "AUTONOMY_RUN_006.md and predecessor records",
+    "mutable_strategy": "RECOVERY_PROTOCOL_V01.md; conservative time and anchored full replay",
+    "verified_current_state": "this record and RECOVERY_RESULT_V01.json"
+  },
+  "limits": [
+    "trusted current digest and bounded fresh clock required",
+    "in-memory process reconstruction, not OS crash or atomic disk transaction",
+    "correlated toy inputs/arms; no external blind task benchmark",
+    "conservative time bounds can reject useful leases early",
+    "observed evaluation is now regression data; no tuning performed",
+    "no authentication, real time authority, consciousness or life claim",
+    "caller must supply fresh clock observations for decision phases",
+    "no independent security audit or atomic disk/anchor transaction",
+    "metadata omission control is not a full payload-matched benchmark"
+  ],
+  "local_tests_passed": 59,
+  "main_readback_at_start": "d2d3130a0e5e42fdd939e3a1e787fc202eb336af",
+  "next_gate": "predeclare atomic eventlog/current-anchor storage and interrupted-write recovery on fresh reserved seeds",
+  "other_context": {
+    "OctoSi_PR20": "merged standalone baseline; not validated by this lease import"
+  },
+  "previous_state": "WORK_STATE_V06.json",
+  "project": "OctoCorpus",
+  "protocol": "RECOVERY_PROTOCOL_V01.md",
+  "results": {
+    "anchored_epoch_accepts": 0,
+    "anchored_restart_expired": 0,
+    "anchored_retirement_accepts": 0,
+    "bounded_missed_valid": 11000,
+    "bounded_skew_late": 0,
+    "fresh_recovery_failures": 0,
+    "healthy_context_failures": 0,
+    "lossy_restart_expired": 5500,
+    "lost_epoch_accepts": 280,
+    "lost_retirement_accepts": 280,
+    "naive_missed_valid": 5500,
+    "naive_skew_late": 5500
+  },
+  "run_record": "AUTONOMY_RUN_006.md",
+  "stage": "bounded_clock_anchored_replay_contract_verified",
+  "tested_commit": "7ac05e9da5e3dc1781b8e3d42858835628699551"
+}
