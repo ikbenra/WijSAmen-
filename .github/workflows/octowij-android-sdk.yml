@@ -1,0 +1,26 @@
+name: Android SDK build tools
+on:
+  push:
+    branches:
+      - codex/octowij-android-sdk-bouw
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect official Android SDK 34 tools
+        run: |
+          test -n "$ANDROID_HOME"
+          if [ ! -f "$ANDROID_HOME/platforms/android-34/android.jar" ] || [ ! -f "$ANDROID_HOME/build-tools/34.0.0/lib/d8.jar" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          fi
+          mkdir -p toolchain/android-34
+          cp "$ANDROID_HOME/platforms/android-34/android.jar" toolchain/android-34/android.jar
+          cp -a "$ANDROID_HOME/build-tools/34.0.0" toolchain/android-14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-sdk-34-linux-tools
+          path: toolchain/
+          if-no-files-found: error
+          retention-days: 1
