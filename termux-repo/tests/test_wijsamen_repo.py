@@ -19,7 +19,9 @@ class LocalRepoTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.pool = self.root / "pool"
         self.pool.mkdir()
-        self.deb = ROOT / "packages/wijsamen-schermbundel_0.1.0-1_all.deb"
+        manifest = json.loads((ROOT / "packages-lijst.json").read_text())
+        package = next(item for item in manifest["packages"] if item["file"].startswith("wijsamen-schermbundel_"))
+        self.deb = ROOT / "packages" / package["file"]
         if not self.deb.exists():
             self.skipTest("build-schermbundel.sh moet eerst worden uitgevoerd")
         (self.pool / self.deb.name).write_bytes(self.deb.read_bytes())

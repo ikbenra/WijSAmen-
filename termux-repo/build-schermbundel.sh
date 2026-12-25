@@ -5,6 +5,7 @@ export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1797534000}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 src="src/schermbundel"
+version="$(sed -n 's/^Version: //p' "$src/DEBIAN/control")"
 stage="$tmp/package"
 prefix="$stage/data/data/com.termux/files/usr"
 mkdir -p "$prefix" packages
@@ -14,4 +15,4 @@ chmod 755 "$prefix/bin/wijsamen-scherm"
 chmod 644 "$stage/DEBIAN/control"
 find "$stage" -type d -exec chmod 755 {} +
 find "$stage" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
-dpkg-deb --root-owner-group -Zxz --build "$stage" packages/wijsamen-schermbundel_0.1.0-1_all.deb
+dpkg-deb --root-owner-group -Zxz --build "$stage" "packages/wijsamen-schermbundel_${version}_all.deb"
