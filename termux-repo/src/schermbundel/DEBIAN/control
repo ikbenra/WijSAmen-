@@ -1,5 +1,5 @@
 Package: wijsamen-schermbundel
-Version: 0.1.0-1
+Version: 0.1.1-1
 Architecture: all
 Maintainer: WijSAmen
 Depends: python, termux-api

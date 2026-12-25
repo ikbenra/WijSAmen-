@@ -27,11 +27,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
       - name: Build reproducible package and verify manifest
         run: |
-          before=$(sha256sum termux-repo/packages/wijsamen-schermbundel_0.1.0-1_all.deb | cut -d' ' -f1)
+          version=$(sed -n 's/^Version: //p' termux-repo/src/schermbundel/DEBIAN/control)
+          package="termux-repo/packages/wijsamen-schermbundel_${version}_all.deb"
+          before=$(sha256sum "$package" | cut -d' ' -f1)
           bash termux-repo/build-schermbundel.sh
-          after=$(sha256sum termux-repo/packages/wijsamen-schermbundel_0.1.0-1_all.deb | cut -d' ' -f1)
+          after=$(sha256sum "$package" | cut -d' ' -f1)
           test "$before" = "$after"
           python3 - <<'PY'
           import hashlib, json
@@ -41,6 +46,8 @@ jobs:
               assert hashlib.sha256((root / 'packages' / item['file']).read_bytes()).hexdigest() == item['sha256']
           PY
       - name: Test capture, recovery and package index
+        env:
+          PYTHONWARNINGS: error::SyntaxWarning
         run: python3 -m unittest discover -s termux-repo/tests -p 'test_*.py' -v
       - name: Build and verify signed local mirror
         run: |
@@ -51,4 +58,5 @@ jobs:
           gpg --no-default-keyring --keyring "$PREFIX/etc/apt/keyrings/wijsamen-local.gpg" --verify "$PREFIX/var/lib/wijsamen-apt/repo/InRelease"
           mkdir -p "$tmp/lists/partial" "$tmp/cache/archives/partial"
           apt-get -o Dir::Etc::sourcelist="$PREFIX/etc/apt/sources.list.d/wijsamen-local.list" -o Dir::Etc::sourceparts=- -o Dir::State::lists="$tmp/lists" -o Dir::Cache="$tmp/cache" -o APT::Sandbox::User=root update
-          apt-cache -o Dir::Etc::sourcelist="$PREFIX/etc/apt/sources.list.d/wijsamen-local.list" -o Dir::Etc::sourceparts=- -o Dir::State::lists="$tmp/lists" policy wijsamen-schermbundel | grep '0.1.0-1'
+          version=$(sed -n 's/^Version: //p' termux-repo/src/schermbundel/DEBIAN/control)
+          apt-cache -o Dir::Etc::sourcelist="$PREFIX/etc/apt/sources.list.d/wijsamen-local.list" -o Dir::Etc::sourceparts=- -o Dir::State::lists="$tmp/lists" policy wijsamen-schermbundel | grep -F "$version"

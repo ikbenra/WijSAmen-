@@ -322,8 +322,7 @@ def record():
             except (CaptureError, OSError, ValueError, zipfile.BadZipFile) as exc:
                 print("Bundelen mislukt; herstel mogelijk:", exc, file=sys.stderr)
                 notify("Bundelen mislukt; gebruik wijsamen-scherm herstel")
-                lock.close()
-                return 1
+                failed = True
         else:
             if session and session.exists():
                 shutil.rmtree(session)

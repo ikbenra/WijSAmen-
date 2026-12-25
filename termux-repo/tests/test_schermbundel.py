@@ -110,6 +110,32 @@ else:
         output = self.home / "WijSAmen-Schermafbeeldingen"
         self.assertFalse(output.exists() and list(output.glob("*.zip")))
 
+    def test_failed_bundle_keeps_frames_for_recovery(self):
+        proc = self.worker()
+        try:
+            self.wait_for_frames(3)
+            output = self.home / "WijSAmen-Schermafbeeldingen"
+            output.write_text("block directory creation", encoding="utf-8")
+            self.assertEqual(self.command("stop").returncode, 0)
+            _, err = proc.communicate(timeout=10)
+            self.assertEqual(proc.returncode, 1, err)
+            self.assertIn("Bundelen mislukt", err)
+            self.assertGreaterEqual(len(self.wait_for_frames(3)), 3)
+            output.unlink()
+            recovery = self.command("herstel")
+            self.assertEqual(recovery.returncode, 0, recovery.stderr)
+            paths = list(output.glob("*.zip"))
+            self.assertEqual(len(paths), 1)
+            with zipfile.ZipFile(paths[0]) as archive:
+                self.assertIsNone(archive.testzip())
+                images = [name for name in archive.namelist() if name.startswith("afbeeldingen/")]
+                self.assertGreaterEqual(len(images), 3)
+                self.assertEqual(archive.read(images[0]), sample_png())
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
     def test_recover_preserves_existing_png(self):
         session = self.home / ".local/state/wijsamen-scherm/opnamen/scherm-interrupted"
         session.mkdir(parents=True)
