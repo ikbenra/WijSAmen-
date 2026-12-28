@@ -11,6 +11,10 @@ prefix="$stage/data/data/com.termux/files/usr"
 mkdir -p "$prefix" packages
 cp -a "$src/DEBIAN" "$stage/"
 cp -a "$src/bin" "$src/share" "$prefix/"
+# Local test runs may create Python bytecode beside the executable. It is not
+# source, must not be distributed, and would make clean builds differ.
+find "$prefix" -type d -name __pycache__ -prune -exec rm -rf {} +
+find "$prefix" -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 chmod 755 "$prefix/bin/wijsamen-scherm"
 chmod 644 "$stage/DEBIAN/control"
 find "$stage" -type d -exec chmod 755 {} +
