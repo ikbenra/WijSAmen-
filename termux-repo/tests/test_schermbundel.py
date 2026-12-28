@@ -52,6 +52,12 @@ else:
     part = Path(words[idx + 1 if raw else idx + 2])
     ready = Path(words[words.index('/system/bin/mv') + 2])
     def write_frame():
+        if os.environ.get('FAKE_DENY_PATH') and Path(os.environ['FAKE_DENY_PATH']).exists():
+            (part.parent / 'beeld-geweigerd').write_text('')
+            return
+        if os.environ.get('FAKE_WRITE_ERROR'):
+            (part.parent / 'fout').write_text('')
+            return
         data = Path(os.environ['FAKE_RAW']).read_bytes() if raw else image
         part.write_bytes(b'bad data' if os.environ.get('FAKE_BAD') else data)
         os.replace(part, ready)
@@ -178,6 +184,70 @@ else:
             if proc.poll() is None:
                 proc.kill()
                 proc.wait()
+
+    def test_unavailable_capture_waits_and_resumes_without_losing_frames(self):
+        deny = self.root / "deny"
+        self.env["FAKE_DENY_PATH"] = str(deny)
+        proc = self.worker()
+        try:
+            self.wait_for_frames(2)
+            deny.touch()
+            end = time.monotonic() + 8
+            while time.monotonic() < end:
+                notice = (self.home / "notifications.log").read_text()
+                if "Beeld niet beschikbaar" in notice:
+                    break
+                time.sleep(0.05)
+            else:
+                self.fail("No unavailable-image notification")
+            self.assertIsNone(proc.poll(), "the recording must keep waiting")
+            count_before = len(list((self.home / ".local/state/wijsamen-scherm/opnamen").glob("*/frame-*.png")))
+            deny.unlink()
+            self.wait_for_frames(count_before + 1)
+            self.assertEqual(self.command("stop").returncode, 0)
+            out, err = proc.communicate(timeout=10)
+            self.assertEqual(proc.returncode, 0, out + err)
+            self.assertIn("Beeld weer beschikbaar", (self.home / "notifications.log").read_text())
+            paths = list(self.output.glob("*.zip"))
+            self.assertEqual(len(paths), 1)
+            with zipfile.ZipFile(paths[0]) as archive:
+                self.assertIsNone(archive.testzip())
+                manifest = json.loads(archive.read("manifest.json"))
+                self.assertGreaterEqual(manifest["mislukte_beeldpogingen"], 1)
+                self.assertGreaterEqual(manifest["aantal_afbeeldingen"], count_before + 1)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
+    def test_stop_while_image_is_unavailable_does_not_wait_for_retry(self):
+        deny = self.root / "deny"
+        deny.touch()
+        self.env["FAKE_DENY_PATH"] = str(deny)
+        proc = self.worker()
+        try:
+            end = time.monotonic() + 8
+            while time.monotonic() < end:
+                log = self.home / "notifications.log"
+                if log.exists() and "Beeld niet beschikbaar" in log.read_text():
+                    break
+                time.sleep(0.05)
+            else:
+                self.fail("No unavailable-image notification")
+            self.assertEqual(self.command("stop").returncode, 0)
+            proc.communicate(timeout=2)
+            self.assertIsNotNone(proc.returncode)
+            self.assertFalse(list(self.output.glob("*.zip")))
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait()
+
+    def test_file_move_failure_is_reported_as_error(self):
+        self.env["FAKE_WRITE_ERROR"] = "1"
+        p = self.command("opnemen")
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("tijdelijke beeld niet schrijven", p.stderr)
 
     def test_notification_start_and_reduced_background_environment(self):
         self.env.update({"BOOTCLASSPATH": "/device/specific/runtime.jar", "FAKE_REQUIRE_BOOT": "1"})

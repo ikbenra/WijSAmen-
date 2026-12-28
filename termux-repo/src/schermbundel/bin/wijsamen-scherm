@@ -51,6 +51,11 @@ class RawUnsupported(CaptureError):
     pass
 
 
+class FrameUnavailable(CaptureError):
+    """The platform rejected this capture; it does not identify the reason."""
+    pass
+
+
 class Stopped(Exception):
     pass
 
@@ -267,15 +272,16 @@ def make_bridge(session_name=None):
 
 
 def clear_bridge(bridge):
-    for name in ("beeld.part", "beeld.png", "beeld.raw", "fout"):
+    for name in ("beeld.part", "beeld.png", "beeld.raw", "fout", "beeld-geweigerd"):
         (bridge / name).unlink(missing_ok=True)
 
 
 def one_file_command(bridge, raw=False):
-    part, ready, error = (shlex.quote(str(bridge / name)) for name in ("beeld.part", "beeld.raw" if raw else "beeld.png", "fout"))
+    part, ready, error, unavailable = (shlex.quote(str(bridge / name)) for name in
+                                       ("beeld.part", "beeld.raw" if raw else "beeld.png", "fout", "beeld-geweigerd"))
     option = " " if raw else " -p "
-    return ("/system/bin/screencap" + option + part + " 2>/dev/null && /system/bin/mv " + part + " " + ready
-            + " || : > " + error)
+    return ("if /system/bin/screencap" + option + part + " 2>/dev/null; then /system/bin/mv " + part + " " + ready
+            + " || : > " + error + "; else : > " + unavailable + "; fi")
 
 
 def persistent_file_command(bridge, raw=False):
@@ -321,6 +327,7 @@ def convert_raw(ffmpeg, raw, destination):
 
 def wait_for_file(proc, bridge, raw=False):
     ready, error = bridge / ("beeld.raw" if raw else "beeld.png"), bridge / "fout"
+    unavailable = bridge / "beeld-geweigerd"
     deadline = time.monotonic() + 12
     while True:
         if stop_requested():
@@ -335,6 +342,8 @@ def wait_for_file(proc, bridge, raw=False):
                 return read_png(image.fileno())
         if error.exists():
             raise CaptureError("screencap kon het tijdelijke beeld niet schrijven.")
+        if unavailable.exists():
+            raise FrameUnavailable("Android gaf geen beeld voor deze opnamepoging.")
         if proc.poll() is not None:
             raise CaptureError("De rish-verbinding stopte voordat het beeld klaar was.")
         if time.monotonic() >= deadline:
@@ -355,7 +364,7 @@ def single_frame(path, bridge, raw=False):
         close_capture_process(proc)
 
 
-def finalise(session, reason):
+def finalise(session, reason, unavailable_attempts=0):
     frames = sorted(p for p in session.glob("frame-*.png")
                     if p.is_file() and not p.is_symlink() and re.fullmatch(r"frame-\d{6}\.png", p.name))
     if not frames:
@@ -363,6 +372,7 @@ def finalise(session, reason):
     info_path = session / "sessie.json"
     info = json.loads(info_path.read_text(encoding="utf-8")) if info_path.exists() else {}
     info.update({"gestopt_utc": now(), "reden": reason, "aantal_afbeeldingen": len(frames),
+                 "mislukte_beeldpogingen": unavailable_attempts,
                  "doelfrequentie_per_seconde": FPS})
     records = session / "momenten.jsonl"
     if records.exists():
@@ -407,6 +417,8 @@ def record():
     count = 0
     sequence = 0
     total = 0
+    unavailable_attempts = 0
+    waiting_for_image = False
     failed = False
     bridge = None
     keep_bridge = False
@@ -504,7 +516,7 @@ def record():
                         except (BrokenPipeError, OSError):
                             raise CaptureError("De rish-verbinding is verbroken.")
                         image = wait_for_file(proc, bridge, raw)
-                    except RawUnsupported:
+                    except (RawUnsupported, FrameUnavailable):
                         raise
                     except CaptureError as exc:
                         stream_error = str(exc)
@@ -515,12 +527,22 @@ def record():
                         notify("Andere opnamemethode proberen · even wachten")
                         try:
                             image = single_frame(path, bridge, raw)
-                        except RawUnsupported:
+                        except (RawUnsupported, FrameUnavailable):
                             raise
                         except CaptureError as fallback:
                             raise CaptureError("Beide rish-methoden mislukten: " + stream_error + " / " + str(fallback))
                 else:
                     image = single_frame(path, bridge, raw)
+            except FrameUnavailable:
+                unavailable_attempts += 1
+                if not waiting_for_image:
+                    waiting_for_image = True
+                    print("Beeld niet beschikbaar; opname wacht en probeert later opnieuw.", file=sys.stderr)
+                    notify("Beeld niet beschikbaar · opname wacht · Stop blijft werken")
+                clear_bridge(bridge)
+                # Do not hammer a protected or otherwise unavailable screen.
+                deadline = time.monotonic() + 3.0
+                continue
             except RawUnsupported:
                 if not raw:
                     raise
@@ -533,6 +555,9 @@ def record():
                 proc = new_process(False)
                 notify("Beeldformaat aangepast · PNG-methode actief")
                 continue
+            if waiting_for_image:
+                waiting_for_image = False
+                notify("Beeld weer beschikbaar · opname hervat · Stop + bewaar")
             sequence += 1
             name = "frame-%06d.png" % sequence
             if raw:
@@ -578,7 +603,7 @@ def record():
         elif session and count:
             notify("Bezig met de bundel bewaren…")
             try:
-                result = finalise(session, reason)
+                result = finalise(session, reason, unavailable_attempts)
                 print("Bewaard:", result)
                 notice = ("Bewaard na fout: " if failed else "Bewaard: ") + result.name
                 notify(notice + " · Start voor een nieuwe opname")

@@ -40,6 +40,8 @@ Open het meldingenpaneel boven ChatGPT en tik **Start**. Sluit het paneel; na tw
 
 Ook tijdens het opstarten kun je Stop gebruiken: zodra Start de opname heeft gereserveerd, blijft een stopverzoek behouden tot de opnamewerker het verwerkt. Controleer bij snel achter elkaar tikken de melding voor de uiteindelijke status.
 
+Als Android een beeldpoging afwijst, bijvoorbeeld bij sommige beveiligde schermen, wacht de opname en probeert zij na enkele seconden opnieuw. **Stop + bewaar** blijft beschikbaar en reeds gemaakte beelden blijven bewaard. In de ZIP staat het aantal mislukte beeldpogingen; de reden kan ook iets anders dan een beveiligd scherm zijn. Een beveiligd venster kan ook als zwart beeld verschijnen zonder dat Android een fout teruggeeft. Android of de betreffende app kan daarnaast zelf een waarschuwing tonen. De beveiliging van apps wordt niet omzeild.
+
 Met gedeelde opslag staan bundels in `Download/WijSAmen-Schermafbeeldingen/`. De ZIP bevat genummerde PNG-bestanden en `manifest.json`. Het meldingenpaneel zelf kan bij starten of stoppen ook in beeld komen.
 
 Alternatieven vanuit Termux: `wijsamen-scherm start`, `wijsamen-scherm stop`, `wijsamen-scherm status`. Als Android een opname onderbreekt, probeer `wijsamen-scherm herstel`: complete tijdelijke PNG's en ondersteunde ruwe beelden worden dan in een ZIP bewaard. Voor het herstellen van ruwe beelden is `ffmpeg` nodig. Geen beelden betekent geen ZIP. Er wordt gestopt bij 30 minuten, 2 GiB aan afbeeldingen of minder dan 128 MiB vrije opslag. Bij een onderbreking kan een tijdelijke verborgen map blijven bestaan voor herstel.
