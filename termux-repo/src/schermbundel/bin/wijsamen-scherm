@@ -1,6 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/python3
 """User-controlled Termux screen captures using an existing Shizuku rish shell."""
 import argparse
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import fcntl
 import json
@@ -13,6 +15,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 import zipfile
@@ -26,6 +29,8 @@ CONFIG = HOME_DIR / ".config/wijsamen-scherm/config.json"
 RUNS = STATE / "opnamen"
 LOCK = STATE / "opname.lock"
 STOP = STATE / "stop.verzoek"
+ANDROID_ENV = STATE / "android-omgeving.json"
+LAST_ERROR = STATE / "laatste-fout.txt"
 NOTIFICATION_ID = "wijsamen-schermbundel"
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MAX_FRAME = 64 * 1024 * 1024
@@ -33,14 +38,21 @@ MIN_FREE = 128 * 1024 * 1024
 MAX_TOTAL = 2 * 1024 * 1024 * 1024
 MAX_SECONDS = 30 * 60
 FPS = 2.0
-REMOTE_SCRIPT = (
-    'while IFS= read -r op; do '
-    'case "$op" in c) /system/bin/screencap -p 2>/dev/null || exit $? ;; '
-    'q) exit 0 ;; *) exit 2 ;; esac; done'
-)
-
-
+# The Termux notification runner can have a smaller environment than an
+# interactive session. Save only Android runtime paths, never the whole env.
+ANDROID_ENV_KEYS = ("ANDROID_ROOT", "ANDROID_DATA", "ANDROID_ART_ROOT",
+                    "ANDROID_I18N_ROOT", "ANDROID_TZDATA_ROOT", "ANDROID_RUNTIME_ROOT",
+                    "BOOTCLASSPATH", "DEX2OATBOOTCLASSPATH", "SYSTEMSERVERCLASSPATH")
 class CaptureError(Exception):
+    pass
+
+
+class RawUnsupported(CaptureError):
+    pass
+
+
+class FrameUnavailable(CaptureError):
+    """The platform rejected this capture; it does not identify the reason."""
     pass
 
 
@@ -59,12 +71,37 @@ def prepare():
 
 def child_env():
     env = os.environ.copy()
+    try:
+        saved = json.loads(ANDROID_ENV.read_text(encoding="utf-8"))
+        if isinstance(saved, dict):
+            for key in ANDROID_ENV_KEYS:
+                value = saved.get(key)
+                if not env.get(key) and isinstance(value, str) and value:
+                    env[key] = value
+    except (OSError, ValueError):
+        pass
     env["HOME"] = str(HOME_DIR)
     env["PREFIX"] = str(PREFIX)
     env["PATH"] = str(PREFIX / "bin") + os.pathsep + env.get("PATH", "/system/bin")
     env["RISH_APPLICATION_ID"] = "com.termux"
     env["RISH_PRESERVE_ENV"] = "0"
     return env
+
+
+def remember_android_env():
+    """Keep the runtime values from a normal Termux session for button actions."""
+    try:
+        saved = json.loads(ANDROID_ENV.read_text(encoding="utf-8"))
+        if not isinstance(saved, dict):
+            saved = {}
+    except (OSError, ValueError):
+        saved = {}
+    saved = {k: v for k, v in saved.items() if k in ANDROID_ENV_KEYS and isinstance(v, str)}
+    saved.update({k: os.environ[k] for k in ANDROID_ENV_KEYS if os.environ.get(k)})
+    if saved:
+        temporary = STATE / (".android-omgeving-" + uuid.uuid4().hex)
+        temporary.write_text(json.dumps(saved), encoding="utf-8")
+        os.replace(temporary, ANDROID_ENV)
 
 
 def output_directory():
@@ -84,8 +121,10 @@ def rish_path():
             configured = json.loads(CONFIG.read_text(encoding="utf-8")).get("rish", "")
         except (ValueError, OSError):
             raise CaptureError("De rish-configuratie is niet leesbaar.")
-    options = [configured, shutil.which("rish"), HOME_DIR / "bin/rish",
-               HOME_DIR / "shizuku/rish", HOME_DIR / "rish/rish", HOME_DIR / "rish"]
+    # Termux can expose a different rish in PREFIX/bin when a background
+    # notification changes PATH. Prefer the user's exported shell consistently.
+    options = [configured, HOME_DIR / "bin/rish", HOME_DIR / "shizuku/rish",
+               HOME_DIR / "rish/rish", HOME_DIR / "rish", shutil.which("rish")]
     for candidate in options:
         if candidate:
             p = Path(candidate).expanduser()
@@ -110,7 +149,7 @@ def notify(message):
     exe = shlex.quote(str(PREFIX / "bin/wijsamen-scherm"))
     args = [cmd, "--id", NOTIFICATION_ID, "--title", "WijSAmen Schermbundel",
             "--content", message, "--priority", "low", "--alert-once", "--ongoing",
-            "--button1", "Start", "--button1-action", exe + " opnemen",
+            "--button1", "Start", "--button1-action", exe + " start",
             "--button2", "Stop + bewaar", "--button2-action", exe + " stop"]
     try:
         p = subprocess.run(args, env=child_env(), stdout=subprocess.DEVNULL,
@@ -131,6 +170,24 @@ def acquire_lock():
         return None
 
 
+def recording_lock():
+    """Use the start command's already-locked descriptor when present."""
+    value = os.environ.pop("WIJSAMEN_INHERITED_LOCK_FD", None)
+    if value is None:
+        return acquire_lock(), False
+    try:
+        fd = int(value)
+        if fd < 3:
+            raise ValueError("ongeldige descriptor")
+        held, expected = os.fstat(fd), LOCK.stat()
+        if (held.st_dev, held.st_ino) != (expected.st_dev, expected.st_ino):
+            raise ValueError("onjuiste vergrendeling")
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return os.fdopen(fd, "a+"), True
+    except (OSError, ValueError):
+        raise CaptureError("De opnamevergrendeling kon niet worden overgedragen.")
+
+
 def running():
     lock = acquire_lock()
     if lock is None:
@@ -143,10 +200,10 @@ def stop_requested():
     return STOP.exists()
 
 
-def read_exact(fd, size, deadline):
+def read_exact(fd, size, deadline, respect_stop=True):
     chunks = []
     while size:
-        if stop_requested():
+        if respect_stop and stop_requested():
             raise Stopped()
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -162,19 +219,19 @@ def read_exact(fd, size, deadline):
     return b"".join(chunks)
 
 
-def read_png(fd):
+def read_png(fd, respect_stop=True):
     deadline = time.monotonic() + 12
-    signature = read_exact(fd, len(PNG_SIGNATURE), deadline)
+    signature = read_exact(fd, len(PNG_SIGNATURE), deadline, respect_stop)
     if signature != PNG_SIGNATURE:
         raise CaptureError("rish gaf geen zuivere PNG terug; controleer Shizuku en rish met wijsamen-scherm doctor.")
     chunks = [signature]
     total = len(signature)
     while True:
-        header = read_exact(fd, 8, deadline)
+        header = read_exact(fd, 8, deadline, respect_stop)
         length, kind = struct.unpack(">I4s", header)
         if length > MAX_FRAME or total + length + 12 > MAX_FRAME:
             raise CaptureError("Een schermafbeelding was groter dan de limiet van 64 MiB.")
-        payload_crc = read_exact(fd, length + 4, deadline)
+        payload_crc = read_exact(fd, length + 4, deadline, respect_stop)
         expected = struct.unpack(">I", payload_crc[-4:])[0]
         if zlib.crc32(kind + payload_crc[:-4]) & 0xFFFFFFFF != expected:
             raise CaptureError("Een schermafbeelding was onvolledig of beschadigd.")
@@ -186,7 +243,128 @@ def read_png(fd):
             return b"".join(chunks)
 
 
-def finalise(session, reason):
+def close_capture_process(proc):
+    if not proc:
+        return
+    try:
+        if proc.stdin:
+            proc.stdin.close()
+        if proc.poll() is None:
+            proc.terminate()
+        proc.wait(timeout=2)
+    except (OSError, subprocess.TimeoutExpired):
+        if proc.poll() is None:
+            proc.kill()
+        proc.wait()
+    finally:
+        if proc.stdout:
+            proc.stdout.close()
+
+
+def make_bridge(session_name=None):
+    downloads = HOME_DIR / "storage/downloads"
+    if not downloads.is_dir() or not os.access(downloads, os.W_OK):
+        raise CaptureError("Downloads is niet beschikbaar. Voer eenmaal termux-setup-storage uit.")
+    # rish and Termux cannot reliably stream binary data on some versions.
+    # Both processes can access this short-lived shared Downloads directory.
+    prefix = ".wijsamen-opname-" + (session_name + "-" if session_name else "")
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=downloads)).resolve()
+
+
+def clear_bridge(bridge):
+    for name in ("beeld.part", "beeld.png", "beeld.raw", "fout", "beeld-geweigerd"):
+        (bridge / name).unlink(missing_ok=True)
+
+
+def one_file_command(bridge, raw=False):
+    part, ready, error, unavailable = (shlex.quote(str(bridge / name)) for name in
+                                       ("beeld.part", "beeld.raw" if raw else "beeld.png", "fout", "beeld-geweigerd"))
+    option = " " if raw else " -p "
+    return ("if /system/bin/screencap" + option + part + " 2>/dev/null; then /system/bin/mv " + part + " " + ready
+            + " || : > " + error + "; else : > " + unavailable + "; fi")
+
+
+def persistent_file_command(bridge, raw=False):
+    return ('while IFS= read -r op; do case "$op" in c) ' + one_file_command(bridge, raw)
+            + ' ;; q) exit 0 ;; *) exit 2 ;; esac; done')
+
+
+def raw_geometry(path):
+    with path.open("rb") as image:
+        header = image.read(16)
+    if len(header) != 16:
+        raise RawUnsupported("Het ruwe beeld heeft geen herkenbare Android-kop.")
+    width, height, pixel_format, _ = struct.unpack("<4I", header)
+    expected = 16 + width * height * 4
+    if (pixel_format != 1 or not 1 <= width <= 8192 or not 1 <= height <= 8192
+            or expected > 128 * 1024 * 1024 or path.stat().st_size != expected):
+        raise RawUnsupported("Dit ruwe beeldformaat wordt niet ondersteund; PNG-methode gebruiken.")
+    return width, height
+
+
+def convert_raw(ffmpeg, raw, destination):
+    width, height = raw_geometry(raw)
+    temporary = destination.with_name(destination.name + ".tmp.png")
+    args = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo",
+            "-pixel_format", "rgba", "-video_size", "%dx%d" % (width, height),
+            "-skip_initial_bytes", "16", "-i", str(raw), "-frames:v", "1",
+            "-c:v", "png", "-compression_level", "1", str(temporary)]
+    try:
+        process = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL, env=child_env(), timeout=20, check=False)
+        if process.returncode:
+            raise CaptureError("PNG-omzetting is mislukt; het ruwe beeld blijft bewaard.")
+        with temporary.open("rb") as image:
+            data = read_png(image.fileno(), respect_stop=False)
+        os.replace(temporary, destination)
+        raw.unlink()
+        return len(data)
+    except subprocess.TimeoutExpired:
+        raise CaptureError("PNG-omzetting duurde te lang; het ruwe beeld blijft bewaard.")
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def wait_for_file(proc, bridge, raw=False):
+    ready, error = bridge / ("beeld.raw" if raw else "beeld.png"), bridge / "fout"
+    unavailable = bridge / "beeld-geweigerd"
+    deadline = time.monotonic() + 12
+    while True:
+        if stop_requested():
+            raise Stopped()
+        if ready.is_symlink():
+            raise CaptureError("Het tijdelijke beeld is onverwacht een symlink.")
+        if ready.is_file():
+            if raw:
+                raw_geometry(ready)
+                return ready
+            with ready.open("rb") as image:
+                return read_png(image.fileno())
+        if error.exists():
+            raise CaptureError("screencap kon het tijdelijke beeld niet schrijven.")
+        if unavailable.exists():
+            raise FrameUnavailable("Android gaf geen beeld voor deze opnamepoging.")
+        if proc.poll() is not None:
+            raise CaptureError("De rish-verbinding stopte voordat het beeld klaar was.")
+        if time.monotonic() >= deadline:
+            raise CaptureError("Geen complete schermafbeelding ontvangen binnen 12 seconden.")
+        time.sleep(0.025)
+
+
+def single_frame(path, bridge, raw=False):
+    """Fallback for devices that cannot keep a persistent rish session."""
+    clear_bridge(bridge)
+    remote_cwd = "/system" if Path("/system").is_dir() else "/"
+    proc = subprocess.Popen(rish_command(path, one_file_command(bridge, raw)),
+                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            env=child_env(), cwd=remote_cwd, bufsize=0, start_new_session=True)
+    try:
+        return wait_for_file(proc, bridge, raw)
+    finally:
+        close_capture_process(proc)
+
+
+def finalise(session, reason, unavailable_attempts=0):
     frames = sorted(p for p in session.glob("frame-*.png")
                     if p.is_file() and not p.is_symlink() and re.fullmatch(r"frame-\d{6}\.png", p.name))
     if not frames:
@@ -194,6 +372,7 @@ def finalise(session, reason):
     info_path = session / "sessie.json"
     info = json.loads(info_path.read_text(encoding="utf-8")) if info_path.exists() else {}
     info.update({"gestopt_utc": now(), "reden": reason, "aantal_afbeeldingen": len(frames),
+                 "mislukte_beeldpogingen": unavailable_attempts,
                  "doelfrequentie_per_seconde": FPS})
     records = session / "momenten.jsonl"
     if records.exists():
@@ -224,7 +403,11 @@ def finalise(session, reason):
 
 
 def record():
-    lock = acquire_lock()
+    try:
+        lock, inherited = recording_lock()
+    except CaptureError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
     if lock is None:
         print("Er loopt al een opname.", file=sys.stderr)
         return 2
@@ -232,22 +415,64 @@ def record():
     session = None
     reason = "gestopt door gebruiker"
     count = 0
+    sequence = 0
     total = 0
+    unavailable_attempts = 0
+    waiting_for_image = False
     failed = False
+    bridge = None
+    keep_bridge = False
+    method = "persistent"
+    ffmpeg = shutil.which("ffmpeg", path=child_env()["PATH"])
+    raw = bool(ffmpeg and os.environ.get("WIJSAMEN_PNG", "") != "1")
+    executor = ThreadPoolExecutor(max_workers=1) if raw else None
+    pending = deque()
     started = time.monotonic()
+
+    def note_frame(name, captured_at, size):
+        nonlocal count, total
+        count += 1
+        total += size
+        with (session / "momenten.jsonl").open("a", encoding="utf-8") as metadata:
+            metadata.write(json.dumps({"bestand": name, "opname_utc": captured_at}, ensure_ascii=False) + "\n")
+        if count == 1:
+            suffix = " · langzamere methode" if method == "per beeld" else ""
+            notify("Opname actief · doel 2 beelden per seconde" + suffix + " · Stop + bewaar")
+
+    def drain(wait=False):
+        nonlocal keep_bridge
+        errors = []
+        while pending and (wait or pending[0][0].done()):
+            future, name, captured_at = pending.popleft()
+            try:
+                size = future.result(timeout=25 if wait else None)
+                note_frame(name, captured_at, size)
+            except Exception as exc:
+                keep_bridge = True
+                errors.append(str(exc) or "PNG-omzetting duurde te lang")
+        if errors:
+            raise CaptureError("; ".join(errors))
+
+    def new_process(use_raw):
+        remote_cwd = "/system" if Path("/system").is_dir() else "/"
+        return subprocess.Popen(rish_command(path, persistent_file_command(bridge, use_raw)), stdin=subprocess.PIPE,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                env=child_env(), cwd=remote_cwd, bufsize=0, start_new_session=True)
+
     try:
-        STOP.unlink(missing_ok=True)
+        if not inherited:
+            STOP.unlink(missing_ok=True)
+        if stop_requested():
+            raise Stopped()
+        LAST_ERROR.unlink(missing_ok=True)
         path = rish_path()
         session_id = "scherm-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8]
         session = RUNS / session_id
         session.mkdir(mode=0o700)
         (session / "sessie.json").write_text(json.dumps({"gestart_utc": now()}, ensure_ascii=False), encoding="utf-8")
+        bridge = make_bridge(session_id)
         notify("Start over 2 seconden. Keer terug naar het scherm dat je wilt vastleggen.")
-        # A persistent rish avoids launching app_process for every image.
-        remote_cwd = "/system" if Path("/system").is_dir() else "/"
-        proc = subprocess.Popen(rish_command(path, REMOTE_SCRIPT), stdin=subprocess.PIPE,
-                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                env=child_env(), cwd=remote_cwd, bufsize=0, start_new_session=True)
+        proc = new_process(raw)
         deadline = time.monotonic() + float(os.environ.get("WIJSAMEN_START_DELAY", "2"))
         while time.monotonic() < deadline:
             if stop_requested():
@@ -258,6 +483,15 @@ def record():
         while True:
             if stop_requested():
                 raise Stopped()
+            drain()
+            # At most two raw frames wait for the single PNG encoder. When the
+            # phone is slower, slow capture instead of growing the temporary queue.
+            while len(pending) >= 2:
+                if stop_requested():
+                    raise Stopped()
+                drain()
+                if len(pending) >= 2:
+                    time.sleep(0.025)
             if time.monotonic() - started >= MAX_SECONDS:
                 reason = "automatische stop na 30 minuten"
                 break
@@ -272,50 +506,104 @@ def record():
                     raise Stopped()
                 time.sleep(min(0.1, max(0, deadline - time.monotonic())))
             captured_at = now()
+            clear_bridge(bridge)
             try:
-                proc.stdin.write(b"c\n")
-                proc.stdin.flush()
-            except (BrokenPipeError, OSError):
-                raise CaptureError("De rish-verbinding is verbroken.")
-            image = read_png(proc.stdout.fileno())
-            count += 1
-            name = "frame-%06d.png" % count
-            tmp = session / (name + ".tmp")
-            tmp.write_bytes(image)
-            os.replace(tmp, session / name)
-            with (session / "momenten.jsonl").open("a", encoding="utf-8") as metadata:
-                metadata.write(json.dumps({"bestand": name, "opname_utc": captured_at}, ensure_ascii=False) + "\n")
-            total += len(image)
-            if count == 1:
-                notify("Opname actief · doel 2 beelden per seconde · druk op Stop + bewaar")
-            deadline += 1.0 / FPS
-            # Skip missed deadlines; do not generate a burst after a slow capture.
-            if deadline < time.monotonic():
-                missed = int((time.monotonic() - deadline) * FPS) + 1
-                deadline += missed / FPS
+                if method == "persistent":
+                    try:
+                        try:
+                            proc.stdin.write(b"c\n")
+                            proc.stdin.flush()
+                        except (BrokenPipeError, OSError):
+                            raise CaptureError("De rish-verbinding is verbroken.")
+                        image = wait_for_file(proc, bridge, raw)
+                    except (RawUnsupported, FrameUnavailable):
+                        raise
+                    except CaptureError as exc:
+                        stream_error = str(exc)
+                        print("Doorlopende rish-verbinding mislukt:", exc, file=sys.stderr)
+                        close_capture_process(proc)
+                        proc = None
+                        method = "per beeld"
+                        notify("Andere opnamemethode proberen · even wachten")
+                        try:
+                            image = single_frame(path, bridge, raw)
+                        except (RawUnsupported, FrameUnavailable):
+                            raise
+                        except CaptureError as fallback:
+                            raise CaptureError("Beide rish-methoden mislukten: " + stream_error + " / " + str(fallback))
+                else:
+                    image = single_frame(path, bridge, raw)
+            except FrameUnavailable:
+                unavailable_attempts += 1
+                if not waiting_for_image:
+                    waiting_for_image = True
+                    print("Beeld niet beschikbaar; opname wacht en probeert later opnieuw.", file=sys.stderr)
+                    notify("Beeld niet beschikbaar · opname wacht · Stop blijft werken")
+                clear_bridge(bridge)
+                # Do not hammer a protected or otherwise unavailable screen.
+                deadline = time.monotonic() + 3.0
+                continue
+            except RawUnsupported:
+                if not raw:
+                    raise
+                close_capture_process(proc)
+                proc = None
+                clear_bridge(bridge)
+                drain(wait=True)
+                raw = False
+                method = "persistent"
+                proc = new_process(False)
+                notify("Beeldformaat aangepast · PNG-methode actief")
+                continue
+            if waiting_for_image:
+                waiting_for_image = False
+                notify("Beeld weer beschikbaar · opname hervat · Stop + bewaar")
+            sequence += 1
+            name = "frame-%06d.png" % sequence
+            if raw:
+                raw_path = bridge / ("raw-%06d.bin" % sequence)
+                os.replace(image, raw_path)
+                pending.append((executor.submit(convert_raw, ffmpeg, raw_path, session / name), name, captured_at))
+            else:
+                tmp = session / (name + ".tmp")
+                tmp.write_bytes(image)
+                os.replace(tmp, session / name)
+                note_frame(name, captured_at, len(image))
+                (bridge / "beeld.png").unlink(missing_ok=True)
+            # Resume immediately after a slow capture; fast captures still wait
+            # for the next half-second interval instead of creating a burst.
+            deadline = max(deadline + 1.0 / FPS, time.monotonic())
     except Stopped:
         pass
     except (CaptureError, OSError, ValueError) as exc:
         failed = True
         reason = "gestopt door fout: " + str(exc)
         print(reason, file=sys.stderr)
+        LAST_ERROR.write_text(reason + "\n", encoding="utf-8")
     finally:
-        if proc:
-            try:
-                if proc.stdin:
-                    proc.stdin.close()
-                proc.terminate()
-                proc.wait(timeout=2)
-            except (OSError, subprocess.TimeoutExpired):
-                proc.kill()
-                proc.wait()
-            if proc.stdout:
-                proc.stdout.close()
+        close_capture_process(proc)
+        try:
+            drain(wait=True)
+        except CaptureError as exc:
+            failed = True
+            reason = "gestopt door fout: " + str(exc)
+            LAST_ERROR.write_text(reason + "\n", encoding="utf-8")
+            print(reason, file=sys.stderr)
+        if executor:
+            executor.shutdown(wait=True)
+        if bridge:
+            if keep_bridge:
+                print("Ruwe beelden voor herstel bewaard in:", bridge, file=sys.stderr)
+            else:
+                shutil.rmtree(bridge, ignore_errors=True)
         STOP.unlink(missing_ok=True)
-        if session and count:
+        if session and keep_bridge:
+            failed = True
+            notify("Beelden bewaard voor herstel · gebruik wijsamen-scherm herstel")
+        elif session and count:
             notify("Bezig met de bundel bewaren…")
             try:
-                result = finalise(session, reason)
+                result = finalise(session, reason, unavailable_attempts)
                 print("Bewaard:", result)
                 notice = ("Bewaard na fout: " if failed else "Bewaard: ") + result.name
                 notify(notice + " · Start voor een nieuwe opname")
@@ -324,14 +612,17 @@ def record():
                 notify("Bundelen mislukt; gebruik wijsamen-scherm herstel")
                 failed = True
         else:
-            if session and session.exists():
+            if session and session.exists() and not keep_bridge:
                 shutil.rmtree(session)
-            notify("Geen beelden bewaard. Controleer rish met wijsamen-scherm doctor.")
+            if failed:
+                notify("Geen beelden bewaard · foutdetails: wijsamen-scherm doctor")
+            else:
+                notify("Gestopt voordat het eerste beeld klaar was.")
         lock.close()
     return 0 if count and not failed else 1
 
 
-def doctor():
+def doctor(test_image=False):
     print("Doelmap:", output_directory())
     if not (HOME_DIR / "storage/downloads").is_dir():
         print("Downloads nog niet beschikbaar; eventueel: termux-setup-storage")
@@ -346,11 +637,34 @@ def doctor():
             print("rish reageert niet zoals verwacht. Controleer Shizuku en Termux-toestemming.")
             print(p.stdout.decode("utf-8", "replace")[:1500])
             return 1
-        print("rish: bereikbaar. Een echte schermopname is hiermee nog niet getest.")
+        print("rish: bereikbaar.")
+        if test_image:
+            lock = acquire_lock()
+            if lock is None:
+                print("Stop eerst de lopende opname voor de beeldtest.")
+                return 1
+            try:
+                STOP.unlink(missing_ok=True)
+                bridge = make_bridge()
+                try:
+                    image = single_frame(path, bridge)
+                finally:
+                    shutil.rmtree(bridge, ignore_errors=True)
+                print("Echte beeldtest: geslaagd (%d bytes, niet bewaard)." % len(image))
+            except (CaptureError, OSError, Stopped) as exc:
+                print("Echte beeldtest mislukt:", exc)
+                return 1
+            finally:
+                lock.close()
+        else:
+            print("Een echte schermopname is hiermee nog niet getest; kies doctor --beeld voor één test zonder bewaren.")
         return 0
     except (CaptureError, OSError, subprocess.TimeoutExpired) as exc:
         print("rish:", exc)
         return 1
+    finally:
+        if LAST_ERROR.exists():
+            print("Laatste opnamefout:", LAST_ERROR.read_text(encoding="utf-8", errors="replace").strip())
 
 
 def recover():
@@ -363,6 +677,28 @@ def recover():
         restored = 0
         for session in sessions:
             try:
+                downloads = HOME_DIR / "storage/downloads"
+                prefix = ".wijsamen-opname-" + session.name + "-"
+                bridges = (p for p in downloads.iterdir() if p.name.startswith(prefix) and p.is_dir() and not p.is_symlink()) if downloads.is_dir() else ()
+                for bridge in bridges:
+                    raws = sorted(p for p in bridge.glob("raw-*.bin") if p.is_file() and not p.is_symlink()
+                                  and re.fullmatch(r"raw-\d{6}\.bin", p.name))
+                    if raws:
+                        ffmpeg = shutil.which("ffmpeg", path=child_env()["PATH"])
+                        if not ffmpeg:
+                            raise CaptureError("Installeer ffmpeg om de bewaarde ruwe beelden te herstellen.")
+                        for raw_file in raws:
+                            frame_name = "frame-" + raw_file.name[4:10] + ".png"
+                            destination = session / frame_name
+                            if destination.exists():
+                                continue
+                            convert_raw(ffmpeg, raw_file, destination)
+                            with (session / "momenten.jsonl").open("a", encoding="utf-8") as metadata:
+                                metadata.write(json.dumps({"bestand": frame_name, "opname_utc": None,
+                                                           "opmerking": "opnametijdstip onbekend na herstel"}) + "\n")
+                    # Preserve any unfinished or unrecognised temporary files.
+                    if not any(bridge.iterdir()):
+                        bridge.rmdir()
                 out = finalise(session, "hersteld na onderbreking")
                 if out:
                     print("Hersteld:", out)
@@ -380,12 +716,16 @@ def recover():
 def main():
     parser = argparse.ArgumentParser(description="Leg op verzoek schermafbeeldingen vast in één ZIP.")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("bediening", "start", "opnemen", "stop", "status", "doctor", "herstel"):
+    for name in ("bediening", "start", "opnemen", "stop", "status", "herstel"):
         sub.add_parser(name)
+    diagnostic = sub.add_parser("doctor")
+    diagnostic.add_argument("--beeld", action="store_true", help="test één beeld zonder het te bewaren")
     configure = sub.add_parser("rish")
     configure.add_argument("pad")
     args = parser.parse_args()
     prepare()
+    if args.command in ("bediening", "start", "doctor"):
+        remember_android_env()
     if args.command == "rish":
         path = Path(args.pad).expanduser().resolve()
         if not path.is_file():
@@ -396,7 +736,7 @@ def main():
         print("rish ingesteld:", path)
         return 0
     if args.command == "doctor":
-        return doctor()
+        return doctor(test_image=args.beeld)
     if args.command == "bediening":
         if notify("Gereed · Start om op te nemen · Stop + bewaar maakt een ZIP"):
             print("Bediening staat in het meldingenpaneel. Doelmap:", output_directory())
@@ -406,13 +746,26 @@ def main():
     if args.command == "opnemen":
         return record()
     if args.command == "start":
-        if running():
+        lock = acquire_lock()
+        if lock is None:
             print("Er loopt al een opname.")
             return 1
-        script = Path(__file__).resolve()
-        with (STATE / "laatste.log").open("ab") as log:
-            subprocess.Popen([sys.executable, str(script), "opnemen"], env=child_env(),
-                             stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+        try:
+            # Hold the lock continuously while handing it to the worker. A stop
+            # requested immediately after Start must not be lost during startup.
+            STOP.unlink(missing_ok=True)
+            script = Path(__file__).resolve()
+            env = child_env()
+            env["WIJSAMEN_INHERITED_LOCK_FD"] = str(lock.fileno())
+            with (STATE / "laatste.log").open("ab") as log:
+                subprocess.Popen([sys.executable, str(script), "opnemen"], env=env,
+                                 pass_fds=(lock.fileno(),), stdin=subprocess.DEVNULL,
+                                 stdout=log, stderr=log, start_new_session=True)
+        except OSError as exc:
+            print("Opname kon niet starten:", exc, file=sys.stderr)
+            return 1
+        finally:
+            lock.close()
         print("Opname wordt gestart; controleer de melding of gebruik wijsamen-scherm status.")
         return 0
     if args.command == "stop":
