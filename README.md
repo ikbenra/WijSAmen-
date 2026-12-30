@@ -1,3 +1,7 @@
+## 🎵 Onze muziek
+
+[Luister naar 13 nummers van WijSAmen en DJ Droppie](MUZIEK.md)
+
 # WijSAmen
 
 **WijSAmen** is de gezamenlijke werkplaats van Remco en ChatTY: een plek waar bijzondere ideeën worden omgezet in toetsbare, veilige en uitvoerbare projecten.
