@@ -1,0 +1,619 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "all_candidates_reconstructed": true,
+    "baseline_refuses_lost_receipt": true,
+    "freshness_ablation_exposes_failure": true,
+    "idempotent_read_only": true,
+    "independent_end_and_conflicts": true,
+    "no_unproven_current_status": true
+  },
+  "counts": {
+    "clean_confirmed": 40,
+    "conflicts_refused": 40,
+    "false_current_without_end": 0,
+    "lost_receipt_cases": 80,
+    "omitted_end_refused": 40,
+    "read_only_cases": 80,
+    "recovered_candidates": 80,
+    "stable_repeated_queries": 80,
+    "strict_old_receipt_refusals": 80,
+    "superseded_detected": 40,
+    "unsafe_head_only_false_current": 40
+  },
+  "energy_joules": null,
+  "input_state_hash": "ccede089c5c48c9f020001c1786564f5fcfdfdb6204a68fda1f5e6132269d188",
+  "limits": [
+    "candidate discovery is not independent freshness or authority",
+    "external expected end supplied by fixture oracle, not operational marker service",
+    "local process termination; no powercut, remote consensus or authentication",
+    "synthetic correlated arm bundles and prior shared replay code",
+    "read-only retries; no exactly-once external effect or automatic commit retry",
+    "fixed observed cohort becomes regression data; no fitting"
+  ],
+  "rows": [
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157001,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157001,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157001,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157001,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157002,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157002,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157002,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157002,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157003,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157003,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157003,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157003,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157004,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157004,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157004,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157004,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157005,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157005,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157005,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157005,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157006,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157006,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157006,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157006,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157007,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157007,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157007,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157007,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157008,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157008,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157008,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157008,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157009,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157009,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157009,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157009,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157010,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157010,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157010,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157010,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157011,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157011,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157011,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157011,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157012,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157012,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157012,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157012,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157013,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157013,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157013,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157013,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157014,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157014,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157014,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157014,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157015,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157015,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157015,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157015,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157016,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157016,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157016,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157016,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157017,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157017,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157017,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157017,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157018,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157018,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157018,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157018,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157019,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157019,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157019,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157019,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157020,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 6,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157020,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_linked",
+      "queries": 3,
+      "seed": 157020,
+      "status": "recorded_unconfirmed"
+    },
+    {
+      "arms": 8,
+      "phase": "manifest_dirsynced",
+      "queries": 3,
+      "seed": 157020,
+      "status": "recorded_unconfirmed"
+    }
+  ],
+  "schema": "octocorpus.reconcile-probe.v1",
+  "seeds": [
+    157001,
+    157002,
+    157003,
+    157004,
+    157005,
+    157006,
+    157007,
+    157008,
+    157009,
+    157010,
+    157011,
+    157012,
+    157013,
+    157014,
+    157015,
+    157016,
+    157017,
+    157018,
+    157019,
+    157020
+  ]
+}

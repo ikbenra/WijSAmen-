@@ -1,0 +1,68 @@
+{
+  "all_checks_pass": true,
+  "artifact": {
+    "downloaded": true,
+    "durable_copy": "RECONCILE_RESULT_V01.json",
+    "exact_bytes_match_local": true,
+    "expires": "2027-01-31",
+    "id": 18406975286,
+    "report_sha256": "d0010c83127be091b131ac3907dffecc336d4ec271a111320e975e33e5f70eb0",
+    "zip_sha256": "a271fc4383053db38e58dd6249a92900165580ebdfa10a5a4131793ebf6fba25"
+  },
+  "biological_source": {
+    "doi": "10.1016/j.cell.2023.05.004",
+    "status": "peer-reviewed primary background",
+    "transfer_status": "hypothetical engineering analogy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37295402/"
+  },
+  "branch": "octocorpus/triad-consciousness-v01",
+  "cloud": {
+    "job": 164590754313,
+    "run": 53151265780,
+    "status": "completed/success",
+    "tests_passed": 75
+  },
+  "date": "2027-01-01",
+  "evidence": "SYNTHETIC_ARM_REPLAY_AND_LOCAL_PROCESS_TERMINATION_AND_CI",
+  "falsifier": "candidate discovery or stale local end is promoted to current without independently verified expected end",
+  "handoff_for_steward": "PR15 candidate-reconciliation gate complete; source/test/limits/next step in AUTONOMY_RUN_008.md; independent end-marker completeness rule tested within OctoCorpus, not integrated with Neumann.",
+  "layers": {
+    "fixed_intent_and_bounds": "TRIAD_DIRECTION_V02.md; EVOLUTION-20261203; digital-only/additive-only; no consciousness claim",
+    "historical_memory": "AUTONOMY_RUN_008.md and predecessor records",
+    "mutable_strategy": "RECONCILE_PROTOCOL_V01.md; request identity/payload/parent and independent expected end",
+    "verified_current_state": "this record and RECONCILE_RESULT_V01.json"
+  },
+  "limits": [
+    "candidate discovery is not independent freshness or authority",
+    "external expected end supplied by fixture oracle, not operational marker service",
+    "local process termination; no powercut, remote consensus or authentication",
+    "synthetic correlated arm bundles and prior shared replay code",
+    "read-only retries; no exactly-once external effect or automatic commit retry",
+    "fixed observed cohort becomes regression data; no fitting",
+    "canonical payload types are preserved; no automatic effect retry",
+    "320 unique inputs with correlated arm cohorts",
+    "no physical energy measurement or energy estimate"
+  ],
+  "local_tests_passed": 75,
+  "main_readback_at_start": "0b21911875d737c325a2cad3fda47862a6212487",
+  "next_gate": "predeclare durable independent end-marker handoff and explicit confirmation authority; test loss/rollback on fresh seeds",
+  "previous_state": "WORK_STATE_V08.json",
+  "project": "OctoCorpus",
+  "protocol": "RECONCILE_PROTOCOL_V01.md",
+  "results": {
+    "clean_confirmed": 40,
+    "conflicts_refused": 40,
+    "false_current_without_end": 0,
+    "lost_receipt_cases": 80,
+    "omitted_end_refused": 40,
+    "read_only_cases": 80,
+    "recovered_candidates": 80,
+    "stable_repeated_queries": 80,
+    "strict_old_receipt_refusals": 80,
+    "superseded_detected": 40,
+    "unsafe_head_only_false_current": 40
+  },
+  "run_record": "AUTONOMY_RUN_008.md",
+  "stage": "read_only_lost_receipt_candidate_reconciliation_verified",
+  "tested_commit": "af8e659b88292d2fda3e6f04b75072610b396fca"
+}
