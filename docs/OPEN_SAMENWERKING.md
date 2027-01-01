@@ -79,6 +79,12 @@ Een enkele keuze kan meerdere doelen dienen. Voorbeelden om verder te onderzoeke
 
 Dit zijn mogelijkheden om te toetsen, geen bewezen effecten.
 
+## Drie instapvragen
+
+- [Forest Voice / Wonderworld: maak natuurmetingen begrijpelijk](https://github.com/ikbenra/WijSAmen-/issues/29)
+- [AquaLattice: vergelijk eisen voor modulaire leefruimtes](https://github.com/ikbenra/WijSAmen-/issues/30)
+- [Oostbrug: verzamel openbare eisen voor een eerlijke vergelijking](https://github.com/ikbenra/WijSAmen-/issues/31)
+
 ## Zo doe je mee
 
 1. Bekijk de [bestaande openstaande vragen](https://github.com/ikbenra/WijSAmen-/issues). Kies een onderwerp dat je aanspreekt of open een nieuwe issue met jouw vraag of voorstel.
