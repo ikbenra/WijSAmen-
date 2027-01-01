@@ -1,0 +1,28 @@
+name: OctoCorpus clock and anchored recovery v01
+on:
+  pull_request:
+    paths:
+      - 'projects/octocorpus/prototypes/**'
+      - 'projects/octocorpus/architecture/RECOVERY_*V01*'
+      - 'projects/octocorpus/architecture/WORK_STATE_V07.json'
+      - '.github/workflows/octocorpus-recovery-v01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s projects/octocorpus/prototypes -v
+      - run: python projects/octocorpus/prototypes/recovery_probe_v01.py --state projects/octocorpus/architecture/OVERLAY_INPUT_V01.json --output octocorpus-recovery-probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: octocorpus-recovery-v01
+          path: octocorpus-recovery-probe.json
+          if-no-files-found: error
+          retention-days: 30

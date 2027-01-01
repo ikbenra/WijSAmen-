@@ -1,0 +1,3267 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "all_clean_commits_recover_and_old_receipts_refused": true,
+    "availability_before_publication": true,
+    "negative_ablation_exposes_false_confirmation": true,
+    "no_false_append_confirmation": true,
+    "no_false_strict_pair_confirmation": true,
+    "unacknowledged_publication_refused": true
+  },
+  "clean_new_recovered": 40,
+  "clean_old_receipts_refused": 40,
+  "counts": {
+    "append_commit": {
+      "false_confirmation": 0,
+      "old_exact": 240,
+      "refused": 80
+    },
+    "no_payload_check": {
+      "false_confirmation": 120,
+      "old_exact": 0,
+      "refused": 200
+    },
+    "strict_pair": {
+      "false_confirmation": 0,
+      "old_exact": 0,
+      "refused": 320
+    }
+  },
+  "energy_joules": null,
+  "input_state_hash": "ccede089c5c48c9f020001c1786564f5fcfdfdb6204a68fda1f5e6132269d188",
+  "limits": [
+    "local POSIX process termination, not power-loss durability",
+    "external current receipt remains a trust and availability dependency",
+    "fresh reader process for append mode; pair reader is in the parent",
+    "correlated toy arm bundles; no external blind task benchmark",
+    "unacknowledged publication intentionally refuses instead of guessing completion",
+    "trusted local filesystem; no signatures, multi-host consensus or cleanup",
+    "observed fixed cohort becomes regression data; no fitting or tuning"
+  ],
+  "rows": [
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107001
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107001
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107002
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107002
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107003
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107003
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107004
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107004
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107005
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107005
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107006
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107006
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107007
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107007
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107008
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107008
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107009
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107009
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107010
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107010
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107011
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107011
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107012
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107012
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107013
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107013
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107014
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107014
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107015
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107015
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107016
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107016
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107017
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107017
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107018
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107018
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107019
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107019
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107020
+    },
+    {
+      "arms": 6,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "data_half",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_fsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_linked",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "false_confirmation",
+        "strict_pair": "refused"
+      },
+      "phase": "data_dirsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_half",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "old_exact",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_fsynced",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_linked",
+      "seed": 107020
+    },
+    {
+      "arms": 8,
+      "outcomes": {
+        "append_commit": "refused",
+        "no_payload_check": "refused",
+        "strict_pair": "refused"
+      },
+      "phase": "manifest_dirsynced",
+      "seed": 107020
+    }
+  ],
+  "schema": "octocorpus.storage-probe.v1",
+  "seeds": [
+    107001,
+    107002,
+    107003,
+    107004,
+    107005,
+    107006,
+    107007,
+    107008,
+    107009,
+    107010,
+    107011,
+    107012,
+    107013,
+    107014,
+    107015,
+    107016,
+    107017,
+    107018,
+    107019,
+    107020
+  ],
+  "writer_processes_terminated": 640
+}

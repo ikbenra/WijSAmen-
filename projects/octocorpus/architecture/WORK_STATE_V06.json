@@ -1,0 +1,81 @@
+{
+  "all_checks_pass": true,
+  "artifact": {
+    "downloaded": true,
+    "durable_copy": "LEASE_RESULT_V01.json",
+    "exact_bytes_match_local": true,
+    "expires": "2027-01-03",
+    "id": 15851286056,
+    "report_sha256": "3ee2e96f98fe63e8b24f4dd99873a90bc77f0f9e629e36ced4231e872825b07f",
+    "zip_sha256": "1b1c8ebff1921bd462349770ac8e2bf9445a7fde2b8d7dcf57d811861d9994a6"
+  },
+  "biological_source": {
+    "doi": "10.1016/j.cell.2023.05.004",
+    "status": "peer-reviewed primary; historical background",
+    "transfer_status": "hypothetical engineering analogy, not biological simulation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10445230/"
+  },
+  "branch": "octocorpus/triad-consciousness-v01",
+  "cloud": {
+    "job": 145110422253,
+    "run": 47353102622,
+    "status": "completed/success",
+    "tests_passed": 49
+  },
+  "date": "2026-12-04",
+  "evidence": "SYNTHETIC_SIMULATION_AND_CI",
+  "falsifier": "clock reset or lost watermark revives expired/obsolete overlay",
+  "handoff_for_steward": "PR15 owner completed lease gate; source/test/limits/next step in AUTONOMY_RUN_005.md. Board and other project tasks remain with owners.",
+  "layers": {
+    "fixed_intent_and_bounds": "TRIAD_DIRECTION_V02.md; EVOLUTION-20261203; digital-only, additive-only, no consciousness claim",
+    "historical_memory": "AUTONOMY_RUN_005.md and predecessor records",
+    "mutable_strategy": "LEASE_PROTOCOL_V01.md; compare unlimited/2/5/mixed without selecting winner",
+    "verified_current_state": "this record and LEASE_RESULT_V01.json"
+  },
+  "limits": [
+    "trusted synchronized logical clocks and honest writer identity",
+    "in-process schedule, no crash persistence or actual network",
+    "synthetic action reference, not independent task-quality benchmark",
+    "shared seeds and arm policies correlate observations",
+    "no tuning; observed cohorts become regression data",
+    "diversity is preset lease variation, not evolved life or N benefit",
+    "recovery is conditional on accepted fresh delivery, not sustained availability",
+    "640 unique inputs; dependent arm/time observations",
+    "no physical energy measurement or energy estimate"
+  ],
+  "local_tests_passed": 49,
+  "main_readback_at_start": "0b2f3a172649414139f6699f3c8a39a4c16f9301",
+  "next_gate": "predeclare bounded clock-skew and restart/watermark contract; use fresh seeds, preserve healthy independent versions",
+  "previous_state": "WORK_STATE_V05.json",
+  "project": "OctoCorpus",
+  "protocol": "LEASE_PROTOCOL_V01.md",
+  "results": {
+    "long": {
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 13453,
+      "stale_action_mismatches": 21752
+    },
+    "mixed": {
+      "max_stale_ticks_from_outage": 4,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 18967,
+      "stale_action_mismatches": 12066
+    },
+    "short": {
+      "max_stale_ticks_from_outage": 1,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 24096,
+      "stale_action_mismatches": 2662
+    },
+    "unlimited": {
+      "max_stale_ticks_from_outage": 7,
+      "messages_scheduled": 2800,
+      "missed_useful_actions": 6590,
+      "stale_action_mismatches": 38066
+    }
+  },
+  "run_record": "AUTONOMY_RUN_005.md",
+  "stage": "bounded_lease_outage_tradeoff_verified",
+  "tested_commit": "1a216dd7b68b5c63f0df32a6e3495d1a441cf26a"
+}

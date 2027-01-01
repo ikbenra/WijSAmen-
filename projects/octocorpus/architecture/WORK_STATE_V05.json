@@ -1,0 +1,59 @@
+{
+  "project": "OctoCorpus",
+  "date": "2026-11-27",
+  "stage": "source_linked_transfer_retirement_verified",
+  "branch": "octocorpus/triad-consciousness-v01",
+  "previous_state": "WORK_STATE_V04.json",
+  "protocol": "TRANSFER_PROTOCOL_V01.md",
+  "run_record": "AUTONOMY_RUN_004.md",
+  "report": "TRANSFER_RESULT_V01.json",
+  "tested_commit": "f096afb3cdc7947c10f0d93a5c77d5ab13509cf1",
+  "local_tests_passed": 39,
+  "cloud": {
+    "run": 46014398888,
+    "job": 140557703957,
+    "tests_passed": 39,
+    "status": "completed/success",
+    "legacy_autonomy_run": 46014398764,
+    "triad_run": 46014398796
+  },
+  "artifact": {
+    "id": 15206085794,
+    "name": "octocorpus-transfer-v01",
+    "zip_sha256": "940e1a736911961dce9d4dec54c03fa40f653811e453e42411aa618b85fb1455",
+    "report_sha256": "26fed4b9848874b4e9bdf165d6d07c27511fd8386fbe47f9cfabb3a2b98e2b49",
+    "downloaded": true,
+    "exact_bytes_match_local": true,
+    "expires": "2026-12-27",
+    "durable_copy": "TRANSFER_RESULT_V01.json"
+  },
+  "results": {
+    "seeds": 20,
+    "unique_observations": 1280,
+    "arm_configurations": [6, 8],
+    "arm_observations_per_condition": 17920,
+    "local_only_residual_mismatches": 9482,
+    "propagated_residual_mismatches": 0,
+    "lineage_reset_residual_mismatches": 8166,
+    "delivery_gap_residual_mismatches": 1316,
+    "delivery_gap_after_recovery_mismatches": 0,
+    "propagated_stale_deliveries_accepted": 0,
+    "all_checks_pass": true,
+    "energy_joules": null
+  },
+  "limits": [
+    "synthetic honest-lineage exact-copy contract; not task-quality benchmark",
+    "no authentication, persistence after process crash, lease or head replica",
+    "partition retains old effect until tombstone delivery",
+    "root relabeling and learned semantic descendants not prevented",
+    "same-payload multiple roots conservatively share retirement dependencies",
+    "arm instances and observations are correlated; no causal N advantage",
+    "observed cohort becomes regression data",
+    "message counts are proxies; no energy estimate or matched full-architecture comparison"
+  ],
+  "main_readback_at_start": "0b2f3a172649414139f6699f3c8a39a4c16f9301",
+  "handoff_for_steward": "PR15 owner completed additive transfer-retirement gate; this record is the handoff. Steward retains board and PR17; no parallel implementation requested.",
+  "next_gate": "predeclare logical-clock lease contract, then compare bounded vs indefinite overlay validity during head outage on fresh reserved seeds",
+  "falsifier": "expired source remains active, delayed payload reactivates it, or independent healthy version is wrongly retired",
+  "evidence": "SYNTHETIC_SIMULATION_AND_CI"
+}
