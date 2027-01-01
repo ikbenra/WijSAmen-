@@ -16,6 +16,8 @@
 
 ## Open meebouwen
 
+- [Samen ideeën verder brengen](docs/OPEN_SAMENWERKING.md) — ontdek projectrichtingen en concrete manieren om bij te dragen.
+
 - [OctoSi: openbare generatiegeheugen-proef](projects/octocorpus/octosi/README.md) — start met Python, test de code en werk zelfstandig mee aan overdraagbare kennis tussen gesimuleerde generaties. [Bijdragen](projects/octocorpus/octosi/CONTRIBUTING.md) · [Kleine instaptaken](projects/octocorpus/octosi/STARTER_TASKS.md).
 
 ## Begin hier
